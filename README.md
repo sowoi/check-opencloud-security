@@ -773,11 +773,11 @@ Where the tracks stand today, straight from the bundled schedule:
 
 | Track | Current release | Line | Line opened | Supported until |
 |:------|:----------------|:-----|:------------|:----------------|
-| **Rolling** | `9.1.0` | `9.1` | 2026-11-11 | the next rolling release |
-| **Production** | `7.2.5` | `7.2` | 2026-06-25 | the next production release |
-| **LTS** | `4.0.9` | `4.0` | 2025-12-01 | 2027-12-01 |
+| **Rolling** | `9.2.0` | `9.2` | 2026-11-17 | the next rolling release |
+| **Production** | `9.1.1` | `9.1` | 2026-11-11 | the next production release |
+| **LTS** | `4.0.10` | `4.0` | 2025-12-01 | 2027-12-01 |
 
-Read from the [OpenCloud release lifecycle][lifecycle] on 2026-11-16.
+Read from the [OpenCloud release lifecycle][lifecycle] on 2026-11-30.
 <!-- release-schedule:end -->
 
 A line that is out of support is rated `F` and reported as `CRITICAL`:
