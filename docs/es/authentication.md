@@ -278,5 +278,5 @@ de Icinga que de otro modo sería `OK` y aparece en la línea
 [Comprobaciones de refuerzo](../../README.md#hardening-checks).
 
 [opencloud-demo-users]: https://docs.opencloud.eu/docs/admin/resources/demo-user/
-[link-password]: https://docs.opencloud.eu/docs/admin/configuration/link-password-policy
+[link-password]: https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy
 [lico]: https://github.com/libregraph/lico

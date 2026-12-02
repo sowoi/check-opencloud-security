@@ -26,7 +26,7 @@ Die kurzen Kennungen der Härtungsmaßnahmen erscheinen in Alarmen und Berichten
 [proxy-env]: https://docs.opencloud.eu/docs/dev/server/services/proxy/environment-variables
 [sharing-env]: https://docs.opencloud.eu/docs/dev/server/services/sharing/environment-variables
 [frontend-env]: https://docs.opencloud.eu/docs/dev/server/services/frontend/environment-variables
-[link-password]: https://docs.opencloud.eu/docs/admin/configuration/link-password-policy
+[link-password]: https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy
 
 ## Fest vorgegebene Werte {#measures-that-are-not-settings}
 

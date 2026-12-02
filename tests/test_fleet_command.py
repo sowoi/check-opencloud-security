@@ -27,11 +27,15 @@ from opencloud_local_scan.fleet import (
 )
 from opencloud_local_scan.releases import ReleaseSettings
 from opencloud_local_scan.scanner import ScannerSettings, scan
-from opencloud_local_scan.versions import load_release_schedule
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 
 SETTINGS = ScannerSettings(
-    scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=True
+    scheme="http",
+    timeout=3,
+    check_debug_ports=False,
+    include_bundled_db=True,
+    release_schedule=FROZEN_SCHEDULE,
 )
 NOW = datetime(2026, 9, 24, 12, 0, tzinfo=UTC)
 
@@ -70,7 +74,7 @@ def _summary(tmp_path: Path, *documents, **options) -> dict:
     for index, document in enumerate(documents):
         _write(tmp_path, f"report-{index}.json", document)
     reports, skipped = load_reports([tmp_path])
-    options.setdefault("schedule", load_release_schedule())
+    options.setdefault("schedule", FROZEN_SCHEDULE)
     return summarise(reports, skipped=skipped, now=NOW, **options)
 
 

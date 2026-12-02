@@ -16,6 +16,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from frozen_schedule import FROZEN_SCHEDULE
 
 import check_opencloud_security as check
 from opencloud_local_scan import ScannerSettings, scan
@@ -86,7 +87,11 @@ def test_a_real_scan_groups_missing_headers_into_one_proxy_change():
         result = scan(
             instance.host,
             settings=ScannerSettings(
-                scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=False
+                scheme="http",
+                timeout=3,
+                check_debug_ports=False,
+                include_bundled_db=False,
+                release_schedule=FROZEN_SCHEDULE,
             ),
             release_settings=ReleaseSettings(mode="off"),
         )

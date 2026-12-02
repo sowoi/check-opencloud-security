@@ -274,5 +274,5 @@ résultat Icinga autrement `OK` à `WARNING` et figure sur la ligne
 `hardenings_missing` - voir [Vérifications de durcissement](../../README.md#hardening-checks).
 
 [opencloud-demo-users]: https://docs.opencloud.eu/docs/admin/resources/demo-user/
-[link-password]: https://docs.opencloud.eu/docs/admin/configuration/link-password-policy
+[link-password]: https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy
 [lico]: https://github.com/libregraph/lico

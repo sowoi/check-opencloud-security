@@ -21,10 +21,15 @@ from opencloud_local_scan import scan
 from opencloud_local_scan.releases import ReleaseSettings
 from opencloud_local_scan.scanner import ScannerSettings
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 from tests.test_e2e_cli import OK, run_plugin
 
 SETTINGS = ScannerSettings(
-    scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=True
+    scheme="http",
+    timeout=3,
+    check_debug_ports=False,
+    include_bundled_db=True,
+    release_schedule=FROZEN_SCHEDULE,
 )
 
 RESULT_KEYS = frozenset({

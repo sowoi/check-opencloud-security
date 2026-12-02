@@ -17,6 +17,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from frozen_schedule import FROZEN_SCHEDULE
 
 from opencloud_local_scan import ScannerSettings, scan
 from opencloud_local_scan.remediation import plan
@@ -232,7 +233,12 @@ def test_a_real_scan_carries_a_plan_that_matches_its_own_rating():
             instance.host,
             # An advisory for the fake's release adds a "versionCurrent" step
             # that this test is not about.
-            ScannerSettings(scheme="http", check_debug_ports=False, include_bundled_db=False),
+            ScannerSettings(
+                scheme="http",
+                check_debug_ports=False,
+                include_bundled_db=False,
+                release_schedule=FROZEN_SCHEDULE,
+            ),
         )
 
     carried = result["remediationPlan"]
@@ -265,7 +271,7 @@ def test_every_check_a_real_scan_can_fail_has_a_fix_to_offer():
     with FakeOpenCloud(behaviour) as instance:
         result = scan(
             instance.host,
-            ScannerSettings(scheme="http", check_debug_ports=False),
+            ScannerSettings(scheme="http", check_debug_ports=False, release_schedule=FROZEN_SCHEDULE),
         )
 
     failed = [

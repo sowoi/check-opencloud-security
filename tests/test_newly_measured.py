@@ -25,6 +25,7 @@ from opencloud_local_scan.baseline import Baseline, Snapshot, snapshot_of
 from opencloud_local_scan.changes import explain
 from opencloud_local_scan.scanner import ScannerSettings, scan
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 from tests.webapp_support import (  # noqa: F401 - the fixtures are autouse
     MEMORY_URL,
     _isolated_backend,
@@ -47,7 +48,7 @@ def _scan(exposed: bool) -> dict:
     """One real scan of the fake instance, with the deployment file exposed or not."""
     behaviour = InstanceBehaviour(exposed_paths={"/opencloud.yaml"} if exposed else set())
     with FakeOpenCloud(behaviour) as fake:
-        return scan(fake.host, ScannerSettings(verify_tls=False))
+        return scan(fake.host, ScannerSettings(verify_tls=False, release_schedule=FROZEN_SCHEDULE))
 
 
 def _without_check(result: dict, check_id: str) -> dict:
