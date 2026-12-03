@@ -108,7 +108,7 @@ Folgende Felder werden nicht bewertet. Die Einordnung beruht auf `InitializeMeta
 `basicAuthDisabled`, `userEnumerationRestricted`, `passwordPolicyEnforced`, `passwordPolicyComplexity`, `identityProviderDetected` und die vier `oidc*`-Kennungen sind außerdem Härtungsangaben. Diese werden mit `--check-hardening` berücksichtigt und im Webbericht immer angezeigt. Ein fehlgeschlagener Härtungswert allein senkt die numerische Note nicht, kann aber einen sonst erfolgreichen Plugin-Status auf WARNING setzen. Nicht konfigurierbare Werte sind von dieser Alarmierung ausgenommen. Siehe [Härtungsprüfungen](../../README.md#hardening-checks).
 
 [opencloud-demo-users]: https://docs.opencloud.eu/docs/admin/resources/demo-user/
-[link-password]: https://docs.opencloud.eu/docs/admin/configuration/link-password-policy
+[link-password]: https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy
 [lico]: https://github.com/libregraph/lico
 
 ## Marken und Unabhängigkeit

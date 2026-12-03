@@ -19,7 +19,9 @@ import asyncio
 
 import pytest
 
+import webapp.tasks
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 from tests.webapp_support import (  # noqa: F401 - the fixtures are autouse
     MEMORY_URL,
     _isolated_backend,
@@ -36,6 +38,16 @@ from webapp.workflows import compare_documents
 EARLIER = "b6f2c0c5-1c4b-4f4e-9a3b-0d3f8b7c1a20"
 LATER = "c7a3d1d6-2d5c-4a5f-8b4c-1e4f9c8d2b31"
 UNKNOWN = "d8b4e2e7-3e6d-4b60-9c5d-2f50ad9e3c42"
+
+
+@pytest.fixture(autouse=True)
+def _frozen_schedule(monkeypatch):
+    """Rate the fake's 7.2.3 against the frozen schedule, not this month's releases."""
+
+    async def frozen(*_args, **_kwargs):
+        return FROZEN_SCHEDULE
+
+    monkeypatch.setattr(webapp.tasks, "stored_schedule", frozen)
 
 
 def _scan(store: ScanStore, configured, identifier: str, target: str) -> None:

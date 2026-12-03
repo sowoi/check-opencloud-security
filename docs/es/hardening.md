@@ -39,7 +39,7 @@ medidas a la salida y a las métricas.
 [proxy-env]: https://docs.opencloud.eu/docs/dev/server/services/proxy/environment-variables
 [sharing-env]: https://docs.opencloud.eu/docs/dev/server/services/sharing/environment-variables
 [frontend-env]: https://docs.opencloud.eu/docs/dev/server/services/frontend/environment-variables
-[link-password]: https://docs.opencloud.eu/docs/admin/configuration/link-password-policy
+[link-password]: https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy
 
 ## Medidas que no son ajustes {#measures-that-are-not-settings}
 

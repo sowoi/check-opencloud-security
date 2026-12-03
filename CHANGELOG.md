@@ -34,6 +34,23 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
   had. A label, cell or row now ends where a browser ends it, and each tab
   takes only the first table inside it, so a table further down the page
   cannot leak into the LTS tab.
+- **The test suite no longer rates the fake instance by this month's
+  releases.** The bundled release schedule refreshes itself, and once 9.1
+  replaced 7.2 on the production track (2026-11-11) every test that expected
+  the fake's stock 7.2.3 to be healthy rated it F, so the unit tests and nox
+  failed on `main` without a code change. The tests now judge the fake
+  against a frozen copy of the schedule (`tests/frozen_release_schedule.json`),
+  in-process through `ScannerSettings(release_schedule=...)` and in a
+  subprocess through `COS_SCANNER_RELEASE_SCHEDULE`. Tests about the bundled
+  file itself still read it.
+
+### Documentation
+
+- The link password policy reference moved on the OpenCloud documentation
+  site: `docs/admin/configuration/link-password-policy` is now
+  `docs/admin/configuration/sharing-and-federation/link-password-policy`
+  (hardening catalogue, `docs/authentication.md`, `docs/hardening.md` and
+  their translations).
 
 ## [1.33.2] - 2026-11-12
 

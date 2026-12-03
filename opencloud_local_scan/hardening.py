@@ -58,7 +58,7 @@ DOCS_WEB = "https://docs.opencloud.eu/docs/dev/server/services/web/environment-v
 DOCS_SHARING = (
     "https://docs.opencloud.eu/docs/dev/server/services/sharing/environment-variables"
 )
-DOCS_LINK_PASSWORD = "https://docs.opencloud.eu/docs/admin/configuration/link-password-policy"
+DOCS_LINK_PASSWORD = "https://docs.opencloud.eu/docs/admin/configuration/sharing-and-federation/link-password-policy"
 
 # CORS is configured per service with a shared OC_-prefixed override, and the
 # graph service is where the defaults are spelled out most plainly.

@@ -24,6 +24,7 @@ from opencloud_local_scan.scanner import (
 from opencloud_local_scan.versions import load_release_schedule
 from opencloud_local_scan.waivers import scan_clock
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE, FROZEN_SCHEDULE_FILE
 
 TODAY = date(2026, 8, 12)
 
@@ -35,7 +36,7 @@ def run_scan(behaviour: InstanceBehaviour, **settings_kwargs) -> dict:
         timeout=3,
         check_debug_ports=False,
         include_bundled_db=True,
-        **settings_kwargs,
+        **{"release_schedule": FROZEN_SCHEDULE, **settings_kwargs},
     )
     with FakeOpenCloud(behaviour) as instance:
         return scan(
@@ -313,7 +314,7 @@ def test_a_declared_track_survives_the_configuration():
 # --- the declared release track ---
 def test_without_a_declared_track_the_longest_support_wins():
     """Unchanged behaviour: nobody said, so judge the line as generously as is true."""
-    status = load_release_schedule().status_for("7.2.4", today=TODAY)
+    status = load_release_schedule(FROZEN_SCHEDULE_FILE).status_for("7.2.4", today=TODAY)
 
     assert status.state == "supported"
     assert status.release_type == "production"
@@ -322,7 +323,7 @@ def test_without_a_declared_track_the_longest_support_wins():
 
 def test_a_rolling_instance_is_end_of_life_once_the_next_release_ships():
     """Three weeks is the whole point of the rolling track."""
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
     status = schedule.status_for("7.2.4", today=TODAY, track="rolling")
 
     assert status.state == "endOfLife"
@@ -333,7 +334,7 @@ def test_a_rolling_instance_is_end_of_life_once_the_next_release_ships():
 
 def test_the_same_version_is_current_on_the_production_track():
     """The declared track, not the version number, decides the support window."""
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
     current = schedule.latest_for("production")
     status = schedule.status_for(current, today=TODAY, track="production")
 
@@ -349,7 +350,7 @@ def test_a_release_ahead_of_the_declared_track_is_not_end_of_life():
     running everything the production track has and more, so rating it F -
     "receives no security fixes" - would be alarming and wrong.
     """
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
 
     ahead = schedule.status_for("7.5.0", today=TODAY, track="production")
 
@@ -360,7 +361,7 @@ def test_a_release_ahead_of_the_declared_track_is_not_end_of_life():
 
 def test_a_release_behind_the_declared_track_is_still_end_of_life():
     """The other direction is the one that matters: missing fixes is an F."""
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
 
     behind = schedule.status_for("2.0.5", today=TODAY, track="production")
 
@@ -370,7 +371,7 @@ def test_a_release_behind_the_declared_track_is_still_end_of_life():
 
 def test_a_version_that_never_shipped_on_the_declared_track_says_so():
     """The reason has to explain a verdict the version number contradicts."""
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
     current = schedule.latest_for("production")
     behind = schedule.status_for("2.3.0", today=TODAY, track="production")
     ahead = schedule.status_for("7.5.0", today=TODAY, track="production")
@@ -388,7 +389,7 @@ def test_the_auto_track_infers_instead_of_declaring():
     It exists so a configuration can say "work it out" out loud, not to
     introduce a fourth verdict.
     """
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
 
     inferred = schedule.status_for("7.2.4", today=TODAY)
     automatic = schedule.status_for("7.2.4", today=TODAY, track="auto")
@@ -401,7 +402,7 @@ def test_the_auto_track_infers_instead_of_declaring():
 
 def test_the_auto_track_never_reports_a_rolling_release_as_end_of_life():
     """The case that started this: production declared, rolling installed."""
-    schedule = load_release_schedule()
+    schedule = load_release_schedule(FROZEN_SCHEDULE_FILE)
 
     automatic = schedule.status_for("7.5.0", today=TODAY, track="auto")
 
@@ -411,13 +412,13 @@ def test_the_auto_track_never_reports_a_rolling_release_as_end_of_life():
 
 def test_such_a_version_is_never_told_to_downgrade():
     """An upgrade arrow must always point forwards, whatever the track."""
-    status = load_release_schedule().status_for("7.5.0", today=TODAY, track="production")
+    status = load_release_schedule(FROZEN_SCHEDULE_FILE).status_for("7.5.0", today=TODAY, track="production")
 
     assert status.upgrade_to is None
 
 
 def test_an_lts_release_keeps_its_two_year_window_when_declared():
-    status = load_release_schedule().status_for("4.0.8", today=TODAY, track="lts")
+    status = load_release_schedule(FROZEN_SCHEDULE_FILE).status_for("4.0.8", today=TODAY, track="lts")
 
     assert status.state == "supported"
     assert status.release_type == "lts"
@@ -425,7 +426,7 @@ def test_an_lts_release_keeps_its_two_year_window_when_declared():
 
 def test_an_unknown_declared_track_falls_back_to_inference():
     """Validation happens at the edge; the model must not crash on bad input."""
-    status = load_release_schedule().status_for("7.2.4", today=TODAY, track="stable")
+    status = load_release_schedule(FROZEN_SCHEDULE_FILE).status_for("7.2.4", today=TODAY, track="stable")
 
     assert status.state == "supported"
     assert status.declared_track is None
@@ -471,7 +472,7 @@ def test_an_older_release_than_the_production_track_is_still_rated_f():
 def test_the_auto_release_track_reaches_the_scan(capsys):
     """'auto' has to be usable end to end, not just parsed."""
     behaviour = InstanceBehaviour()
-    behaviour.status_payload["productversion"] = load_release_schedule().latest_for("rolling")
+    behaviour.status_payload["productversion"] = load_release_schedule(FROZEN_SCHEDULE_FILE).latest_for("rolling")
 
     result = run_scan(behaviour, release_track="auto")
     output, _ = run(result, capsys)
@@ -489,4 +490,4 @@ def test_the_declared_track_steers_the_update_recommendation():
 
     result = run_scan(behaviour, release_track="production")
 
-    assert result["lifecycle"]["upgradeTo"] == load_release_schedule().latest_for("production")
+    assert result["lifecycle"]["upgradeTo"] == load_release_schedule(FROZEN_SCHEDULE_FILE).latest_for("production")

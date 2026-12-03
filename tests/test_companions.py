@@ -22,9 +22,14 @@ from opencloud_local_scan import hardening
 from opencloud_local_scan.releases import ReleaseSettings
 from opencloud_local_scan.scanner import ScannerSettings, scan
 from tests.fake_opencloud import FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 
 SETTINGS = ScannerSettings(
-    scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=True
+    scheme="http",
+    timeout=3,
+    check_debug_ports=False,
+    include_bundled_db=True,
+    release_schedule=FROZEN_SCHEDULE,
 )
 NO_UPDATES = ReleaseSettings(mode="off")
 
@@ -35,7 +40,11 @@ HTTP_EDITOR = "http://collabora.example.com/browser/abc/cool.html?"
 # The fake runs a real release number and the bundled advisory database only
 # ever grows, so a test comparing ratings leaves the database out.
 NO_ADVISORIES = ScannerSettings(
-    scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=False
+    scheme="http",
+    timeout=3,
+    check_debug_ports=False,
+    include_bundled_db=False,
+    release_schedule=FROZEN_SCHEDULE,
 )
 
 

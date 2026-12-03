@@ -8,6 +8,7 @@ endpoints, extra checks) runs without touching the network.
 
 from __future__ import annotations
 
+import dataclasses
 import http.server
 import threading
 from typing import Any, cast
@@ -26,11 +27,16 @@ from opencloud_local_scan.scanner import (
 )
 from opencloud_local_scan.tls import Certificate
 from tests.fake_opencloud import DEFAULT_CSP_UNSAFE, FakeOpenCloud, InstanceBehaviour
+from tests.frozen_schedule import FROZEN_SCHEDULE
 
 # The fake instance speaks plain HTTP, and there is no point in looking up
 # releases on GitHub from a test.
 SETTINGS = ScannerSettings(
-    scheme="http", timeout=3, check_debug_ports=False, include_bundled_db=True
+    scheme="http",
+    timeout=3,
+    check_debug_ports=False,
+    include_bundled_db=True,
+    release_schedule=FROZEN_SCHEDULE,
 )
 NO_UPDATES = ReleaseSettings(mode="off")
 
@@ -43,6 +49,8 @@ def _capabilities(behaviour: InstanceBehaviour) -> dict[str, Any]:
 
 def run_scan(behaviour: InstanceBehaviour, settings: ScannerSettings = SETTINGS) -> dict:
     """Start a fake instance, scan it and return the result document."""
+    if settings.release_schedule is None:
+        settings = dataclasses.replace(settings, release_schedule=FROZEN_SCHEDULE)
     with FakeOpenCloud(behaviour) as instance:
         return scan(instance.host, settings=settings, release_settings=NO_UPDATES)
 
