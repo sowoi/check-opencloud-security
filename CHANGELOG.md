@@ -12,6 +12,8 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ## [Unreleased]
 
+## [1.33.5] - 2026-12-17
+
 ### Fixed
 
 - **A patched release is no longer rated critical by a range stored before the
