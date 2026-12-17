@@ -12,6 +12,8 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ## [Unreleased]
 
+## [1.33.4] - 2026-12-17
+
 ### Changed
 
 - **The CI tools are current again** (#209). `scripts/check_tool_pins.py`
