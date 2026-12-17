@@ -269,8 +269,10 @@ has ever been and public feeds do publish that shape; an absurd number of
 advisories is refused whole; and any failure leaves the database as it was.
 One advisory can affect several release lines patched separately, so every
 range is kept and the fix reported is the one for the line the instance is
-actually on. Nothing is written to disk. See
-[ADR 0017](../adr/0017-the-advisory-database-refreshes-itself.md).
+actually on - except a known range the feed refines by naming fixes inside it,
+which the refinement replaces. Nothing is written to disk. See
+[ADR 0017](../adr/0017-the-advisory-database-refreshes-itself.md) and
+[ADR 0082](../adr/0082-a-fix-named-inside-a-known-range-refines-it.md).
 
 **A uuid is a capability.** Own `scan:{uuid}:status|result|metadata`
 namespace, TTL on every key, no listing endpoint ever, and unknown, invalid

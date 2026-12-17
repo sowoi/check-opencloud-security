@@ -167,7 +167,9 @@ CLI flags    ───┘        (flat COS_ names)     (builds)       (dataclass
   from published sources (`webapp/schedule.py`, `webapp/advisories.py`) and
   may only *gain* knowledge, never lose it on a bad fetch. See
   [ADR 0016](adr/0016-the-release-schedule-refreshes-itself.md) and
-  [ADR 0017](adr/0017-the-advisory-database-refreshes-itself.md).
+  [ADR 0017](adr/0017-the-advisory-database-refreshes-itself.md); a fix a
+  feed names inside a known advisory range refines it
+  ([ADR 0082](adr/0082-a-fix-named-inside-a-known-range-refines-it.md)).
 - **MCP (`webapp/mcp_server.py`) calls this service's own HTTP API
   in-process**, never internals directly — that's what makes the SSRF guard,
   rate limit, cooldown, and queue apply to agents the same as browsers. See

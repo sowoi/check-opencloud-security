@@ -375,6 +375,89 @@ def test_a_revised_advisory_never_loses_an_earlier_affected_range():
     assert database.matches("900.0.4") == []
 
 
+def test_a_feed_that_names_fixes_inside_a_known_range_closes_it():
+    """
+    '900.0.0, never fixed' later published with its fixes is not a withdrawal.
+
+    GHSA-wj8x-m9gv-8fw9 was stored as open-ended by a parser that missed its
+    patched versions. Kept beside the corrected ranges, that range rated the
+    fixed releases critical for the life of the deployment.
+    """
+    store = memory_backend(MEMORY_URL)
+    open_ended = osv_record("TEST-9012", [("900.0.0", None)], severity="CRITICAL")
+    fixed = osv_record(
+        "TEST-9012",
+        [("900.0.0", "900.0.4"), ("900.1.0", "900.1.2"), ("900.2.0", "900.3.0")],
+        severity="CRITICAL",
+    )
+
+    with FakeAdvisoryFeed([open_ended]) as feed:
+        run(refresh_advisories(store, refresh_settings(advisory_refresh_url=feed.url)))
+    before = run(stored_database(store, refresh_settings()))
+    assert [a.id for a in before.matches("900.3.0")] == ["TEST-9012"]
+
+    with FakeAdvisoryFeed([fixed]) as feed:
+        assert run(
+            refresh_advisories(store, refresh_settings(advisory_refresh_url=feed.url))
+        ) == "updated"
+
+    database = run(stored_database(store, refresh_settings()))
+    for patched in ("900.0.4", "900.0.5", "900.1.2", "900.3.0", "901.0.0"):
+        assert database.matches(patched) == [], patched
+    for affected in ("900.0.0", "900.0.3", "900.1.1", "900.2.9"):
+        assert [a.id for a in database.matches(affected)] == ["TEST-9012"], affected
+
+
+def test_backports_named_inside_a_known_range_split_it():
+    """A coarse '900.0.0 up to 900.2.0' refined by two backports clears the backports."""
+    store = memory_backend(MEMORY_URL)
+    coarse = osv_record("TEST-9013", [("900.0.0", "900.2.0")])
+    split = osv_record("TEST-9013", [("900.0.0", "900.0.4"), ("900.1.0", "900.2.0")])
+
+    for record in (coarse, split):
+        with FakeAdvisoryFeed([record]) as feed:
+            run(refresh_advisories(store, refresh_settings(advisory_refresh_url=feed.url)))
+
+    database = run(stored_database(store, refresh_settings()))
+    assert database.matches("900.0.4") == []
+    assert database.matches("900.0.9") == []
+    assert [a.id for a in database.matches("900.0.3")] == ["TEST-9013"]
+    assert [a.id for a in database.matches("900.1.5")] == ["TEST-9013"]
+
+
+def test_a_feed_range_reaching_beyond_a_known_one_refines_nothing():
+    """A fix later than the known one is new knowledge to add, not a reason to drop."""
+    store = memory_backend(MEMORY_URL)
+    first = osv_record("TEST-9014", [("900.0.0", "900.0.4")])
+    wider = osv_record("TEST-9014", [("900.0.0", "900.0.2"), ("900.0.3", "900.0.6")])
+
+    for record in (first, wider):
+        with FakeAdvisoryFeed([record]) as feed:
+            run(refresh_advisories(store, refresh_settings(advisory_refresh_url=feed.url)))
+
+    database = run(stored_database(store, refresh_settings()))
+    # 900.0.2 is only clean in the newer answer; the older one said otherwise.
+    assert [a.id for a in database.matches("900.0.2")] == ["TEST-9014"]
+    assert [a.id for a in database.matches("900.0.5")] == ["TEST-9014"]
+    assert database.matches("900.0.6") == []
+
+
+def test_a_document_stored_by_an_older_parser_is_healed_by_the_image_on_read():
+    """An upgraded deployment is right before its next refresh, not after it."""
+    store = memory_backend(MEMORY_URL)
+    shipped = next(
+        entry for entry in BUNDLED["advisories"] if entry["id"] == "GHSA-wj8x-m9gv-8fw9"
+    )
+    poisoned = dict(shipped)
+    poisoned.pop("ranges", None)
+    poisoned["fixed"] = None
+    run(store.set(ADVISORY_DOCUMENT_KEY, json.dumps({"advisories": [poisoned]})))
+
+    database = run(stored_database(store, refresh_settings()))
+    assert "GHSA-wj8x-m9gv-8fw9" not in {a.id for a in database.matches("9.3.0")}
+    assert "GHSA-wj8x-m9gv-8fw9" in {a.id for a in database.matches("9.2.3")}
+
+
 def test_a_refresh_never_loses_the_advisories_that_shipped_in_the_image():
     """The bundled file is the floor, not a starting guess to be replaced."""
     bundled_ids = {str(entry["id"]) for entry in BUNDLED["advisories"]}

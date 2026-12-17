@@ -286,3 +286,35 @@ def test_every_check_a_real_scan_can_fail_has_a_fix_to_offer():
             f"{identifier} has no fix in the catalogue"
         )
         assert note.title != identifier, f"{identifier} has no title"
+
+
+def test_the_update_step_never_tells_an_operator_to_update_to_what_is_installed():
+    """'Update from 9.3.0 to 9.3.0' sends somebody looking for a step there is none of."""
+    current = plan(
+        _document(
+            rating=2,
+            base_rating=2,
+            caps=[],
+            version="9.3.0",
+            updates={"availableVersion": "9.3.0", "track": "rolling"},
+        )
+    )["steps"][0]
+
+    assert current["id"] == "versionCurrent"
+    assert current["targetVersion"] == ""
+    assert "Update from" not in current["action"]
+    assert "9.3.0 is already the newest release on the rolling track" in current["action"]
+    assert "no release fixes this yet" in current["action"]
+
+    # The negative half: a newer release is still named as the step to take.
+    newer = plan(
+        _document(
+            rating=2,
+            base_rating=2,
+            caps=[],
+            version="9.2.3",
+            updates={"availableVersion": "9.3.0", "track": "rolling"},
+        )
+    )["steps"][0]
+    assert newer["targetVersion"] == "9.3.0"
+    assert newer["action"] == "Update from 9.2.3 to 9.3.0 on the rolling track, then scan again."
