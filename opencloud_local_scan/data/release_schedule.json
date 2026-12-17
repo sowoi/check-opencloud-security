@@ -1,13 +1,21 @@
 {
   "_comment": "OpenCloud release schedule, grouped by release line (MAJOR.MINOR). 'tracks' names the release types a line was published on. A rolling or production line is supported until the next line on the same track is released; an LTS line is supported for two years from its first release. Regenerate with scripts/update_release_schedule.py.",
   "source": "https://docs.opencloud.eu/docs/admin/resources/lifecycle/",
-  "updated": "2026-11-30",
+  "updated": "2026-12-17",
   "lifetime_days": {
     "rolling": 21,
     "production": 183,
     "lts": 730
   },
   "lines": [
+    {
+      "line": "9.3",
+      "tracks": [
+        "rolling"
+      ],
+      "released": "2026-12-08",
+      "latest": "9.3.0"
+    },
     {
       "line": "9.2",
       "tracks": [
@@ -23,7 +31,7 @@
         "rolling"
       ],
       "released": "2026-11-11",
-      "latest": "9.1.1"
+      "latest": "9.1.2"
     },
     {
       "line": "9.0",
@@ -76,11 +84,12 @@
     {
       "line": "7.2",
       "tracks": [
+        "lts",
         "production",
         "rolling"
       ],
       "released": "2026-06-25",
-      "latest": "7.2.6"
+      "latest": "7.2.7"
     },
     {
       "line": "7.1",
@@ -161,7 +170,7 @@
         "production"
       ],
       "released": "2025-12-01",
-      "latest": "4.0.10"
+      "latest": "4.0.11"
     },
     {
       "line": "3.7",
@@ -278,8 +287,8 @@
     }
   ],
   "latest_release": {
-    "lts": "4.0.10",
-    "production": "9.1.1",
-    "rolling": "9.2.0"
+    "lts": "7.2.7",
+    "production": "9.1.2",
+    "rolling": "9.3.0"
   }
 }

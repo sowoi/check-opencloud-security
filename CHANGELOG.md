@@ -12,6 +12,8 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ## [Unreleased]
 
+## [1.33.3] - 2026-12-17
+
 ### Security
 
 - **The web container image ships dnspython 2.9.2.** `uv.lock` pinned

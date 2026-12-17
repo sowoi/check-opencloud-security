@@ -5,7 +5,7 @@
 
 slug: container-dnspython-2-9-0
 state: declined
-changelog_version: unreleased
+changelog_version: "1.33.3"
 changelog_entry: "The web container image ships dnspython 2.9.2."
 shipped: true
 declined_because: |
@@ -21,7 +21,7 @@ severity: high
 cwe_ids:
   - CWE-1395
 introduced: "1.31.1"
-fixed: unreleased
+fixed: "1.33.3"
 summary: >-
   The web container image installed dnspython releases before 2.9.2, which
   have a known vulnerability, from uv.lock
