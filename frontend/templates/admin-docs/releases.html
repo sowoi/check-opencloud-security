@@ -31,6 +31,7 @@
 
 <nav class="docs-toc card section-gap" aria-label="{{ t('docs.guide.toc.aria') }}" data-reveal>
   <p class="kicker">{{ t('docs.guide.toc.heading') }}</p>
+  <a href="#1334-this-release" lang="en">[1.33.4] - this release</a>
   <a href="#1333-2026-12-17" lang="en">[1.33.3] - 2026-12-17</a>
   <a href="#1332-2026-11-12" lang="en">[1.33.2] - 2026-11-12</a>
   <a href="#1331-2026-11-10" lang="en">[1.33.1] - 2026-11-10</a>
@@ -40,10 +41,34 @@
   <a href="#1320-2026-10-19" lang="en">[1.32.0] - 2026-10-19</a>
   <a href="#1313-2026-10-19" lang="en">[1.31.3] - 2026-10-19</a>
   <a href="#1312-2026-09-25" lang="en">[1.31.2] - 2026-09-25</a>
-  <a href="#1311-2026-09-24" lang="en">[1.31.1] - 2026-09-24</a>
 </nav>
 
 <article class="docs-article card section-gap" data-reveal lang="en">
+<h2 id="1334-this-release">[1.33.4] - this release</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The CI tools are current again</strong> (#209). <code>scripts/check_tool_pins.py</code>
+  found seven pins behind their latest release. Each is raised wherever it
+  is written (workflows, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code>, the
+  preflight skill, <code>docker/</code>):</li>
+<li>ruff 0.17.4 → 0.17.7</li>
+<li>zizmor 1.32.0 → 1.33.1</li>
+<li>Biome 2.6.6 → 2.6.11, including the schema in <code>biome.jsonc</code></li>
+<li>shellcheck 0.11.0 → 0.12.0</li>
+<li>hadolint 2.15.1 → 2.16.1</li>
+<li>nfpm 2.48.0 → 2.49.2, which fixes two nfpm advisories of its own
+    (GHSA-cfgx-mprf-xh64, GHSA-839m-5qhj-w4rm) that the packages built
+    here, with metadata of our own and no SRPM, were not exposed to</li>
+<li>uv 0.13.7 → 0.13.15, as <code>required-version</code> and in the <code>docker/</code> images
+    alike</li>
+</ul>
+<p>The SHA-256 of each downloaded binary (shellcheck, hadolint, nfpm) is the
+  digest GitHub records for the release asset, checked against the
+  downloaded file and, for nfpm, its <code>checksums.txt</code>. The new ruff, zizmor
+  and Biome find nothing in the repository; shellcheck and hadolint add
+  checks and run on the pull request. nfpm 2.49.2 replaces its <code>.deb</code>
+  archive writer, so the <code>.deb</code> built on the pull request is worth a look
+  before the release. A local uv older than 0.13.15 now refuses to run here.</p>
 <h2 id="1333-2026-12-17">[1.33.3] - 2026-12-17</h2>
 <h3 id="security">Security</h3>
 <ul>
@@ -55,7 +80,7 @@
   picks up the fixed release on its own; the plugin image does not install
   the <code>signing</code> extra. This also turns the Supply-chain checks green again.</li>
 </ul>
-<h3 id="changed">Changed</h3>
+<h3 id="changed_1">Changed</h3>
 <ul>
 <li><strong>The signed-in stack runs authentik 2026.11.1.</strong> The setup wizard and
   <code>docker/docker-compose.authentik.yml</code> pinned 2026.8.5; <code>AUTHENTIK_TAG</code>
@@ -117,7 +142,7 @@
   their translations).</li>
 </ul>
 <h2 id="1332-2026-11-12">[1.33.2] - 2026-11-12</h2>
-<h3 id="changed_1">Changed</h3>
+<h3 id="changed_2">Changed</h3>
 <ul>
 <li><strong>The advisory database knows GHSA-p6cc-4vh9-2hjq.</strong> OpenCloud published
   it as "DDoS Attac Vector through Crash in Search Service": an
@@ -163,7 +188,7 @@
   covers and fail with a clear message if one ever does.</li>
 </ul>
 <h2 id="1331-2026-11-10">[1.33.1] - 2026-11-10</h2>
-<h3 id="changed_2">Changed</h3>
+<h3 id="changed_3">Changed</h3>
 <ul>
 <li><strong>The guides read more plainly.</strong> Around 300 sentences in the public and
   operator documentation - English, German, French and Spanish - lost
@@ -184,7 +209,7 @@
   6 and later, beside the existing <code>playwright</code> rule.</li>
 </ul>
 <h2 id="1330-2026-11-10">[1.33.0] - 2026-11-10</h2>
-<h3 id="changed_3">Changed</h3>
+<h3 id="changed_4">Changed</h3>
 <ul>
 <li><strong>The bundled stacks run Valkey instead of Redis.</strong> Every compose file, the
   stack <code>docker/setup-wizard.py</code> generates and the CI test service now use
@@ -245,7 +270,7 @@
   browser build. Outside the sandbox the Firefox browser tests pass.</li>
 </ul>
 <h2 id="1322-2026-11-05">[1.32.2] - 2026-11-05</h2>
-<h3 id="changed_4">Changed</h3>
+<h3 id="changed_5">Changed</h3>
 <ul>
 <li><strong>A failed browser test leaves a Playwright trace.</strong> In CI a Firefox
   run once timed out loading <code>/api</code>, a page the same run had just loaded
@@ -405,7 +430,7 @@
   PyPI package never pinned pyasn1, and the plugin image does not install the
   <code>signing</code> extra.</li>
 </ul>
-<h3 id="changed_5">Changed</h3>
+<h3 id="changed_6">Changed</h3>
 <ul>
 <li><strong>Dependabot updates every <code>github/codeql-action</code> step in one pull
   request.</strong> The <code>init</code>, <code>analyze</code> and <code>upload-sarif</code> steps must run the same
@@ -428,7 +453,7 @@
   run the suite on 3.11 to 3.15, and the packaged launchers try
   <code>python3.15</code> first after <code>python3</code>.</li>
 </ul>
-<h3 id="changed_6">Changed</h3>
+<h3 id="changed_7">Changed</h3>
 <ul>
 <li><strong>The container images run Python 3.15.</strong> Both images are built from
   <code>python:3.15-slim</code> and install with uv 0.13.1 instead of 0.11.31.</li>
@@ -454,7 +479,7 @@
   virtualenv from 21.7.7 to 21.14.11 (PYSEC-2026-4011 to -4014); it is a
   development dependency that no image or package contains.</li>
 </ul>
-<h3 id="changed_7">Changed</h3>
+<h3 id="changed_8">Changed</h3>
 <ul>
 <li><strong>Every locked dependency is on its newest release.</strong> <code>uv lock --upgrade</code>
   moved the whole set in <code>uv.lock</code>, which the container images install and
@@ -548,47 +573,6 @@
   that <code>CHANGELOG.md</code>, <code>RELEASE.md</code> and the GitHub release body exist in
   English only, and that the operator area's Releases tab shows them
   untranslated in every locale.</li>
-</ul>
-<h2 id="1311-2026-09-24">[1.31.1] - 2026-09-24</h2>
-<h3 id="changed_8">Changed</h3>
-<ul>
-<li><strong>The coverage warning's alert line is now covered by mutation testing.</strong>
-  <code>tests/test_coverage_regression.py</code> drives <code>_apply_baseline</code> in process but
-  was missing from the mutmut selection, so eleven mutants of the branch that
-  lifts an OK to WARNING when a measured check turns inconclusive survived.
-  It is now listed, and its test asserts the whole alert line: three of those
-  mutants left <code>OK:</code> inside the WARNING message without a test noticing.</li>
-</ul>
-<h3 id="fixed_7">Fixed</h3>
-<ul>
-<li><strong>The web report no longer offers "What gets you to A+" under an A+.</strong> When
-  no step in the remediation plan raises the grade, because the instance
-  already has the top grade or something no setting can change holds it down,
-  the plan is headed "Still worth fixing, the grade stays A+" (or whichever
-  grade it holds) instead.
-  This applies to the dashboard, its contents list, and the PDF and HTML
-  exports, in all four languages.</li>
-<li><strong><code>check-opencloud-scanner fleet</code> lists waiver deadlines in the order they
-  end.</strong> Deadlines were sorted by their text, so a waiver written with a
-  <code>+02:00</code> offset could be listed after one that ends later in UTC.</li>
-<li><strong>The fleet summary's "Not covered" count counts each host once.</strong> A host
-  whose last scan failed long enough ago to be stale was counted twice.</li>
-<li><strong>The remediation plan no longer fails on a result document whose
-  <code>ratingExplanation.base</code> is <code>null</code>.</strong> The update step's detail is then left
-  empty, instead of <code>remediation_plan()</code> raising.</li>
-</ul>
-<h3 id="security_4">Security</h3>
-<ul>
-<li><strong>An empty listen address no longer counts as loopback for the scan
-  service.</strong> Binding <code>""</code> listens on every interface, but the check that
-  demands a token for anything but loopback let it through. The command line,
-  <code>COS_SERVICE_LISTEN</code> and the configuration file all fall back to
-  <code>127.0.0.1</code> when empty, so only a program calling <code>build_server()</code> or
-  <code>serve()</code> with <code>listen=""</code> could reach it.</li>
-<li><strong>The container images install the dependencies <code>uv.lock</code> pins, with their
-  hashes.</strong> Both <code>docker/Dockerfile</code> and <code>docker/Dockerfile.web</code> resolved
-  their dependencies from PyPI at build time, so an image could ship versions
-  that CI, <code>pip-audit</code> and the SBOM never saw.</li>
 </ul>
 </article>
 {% endblock %}

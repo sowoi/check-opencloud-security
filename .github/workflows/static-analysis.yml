@@ -38,8 +38,8 @@ jobs:
 
       - name: Install shellcheck
         env:
-          SHELLCHECK_VERSION: "0.11.0"
-          SHELLCHECK_SHA256: "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+          SHELLCHECK_VERSION: "0.12.0"
+          SHELLCHECK_SHA256: "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
         run: |
           curl -fsSL --retry 5 --retry-delay 5 -o /tmp/shellcheck.tar.xz \
             "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
@@ -62,8 +62,8 @@ jobs:
 
       - name: Install hadolint
         env:
-          HADOLINT_VERSION: "2.15.1"
-          HADOLINT_SHA256: "c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
+          HADOLINT_VERSION: "2.16.1"
+          HADOLINT_SHA256: "a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
         run: |
           curl -fsSL --retry 5 --retry-delay 5 -o /tmp/hadolint \
             "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-x86_64"
@@ -110,4 +110,4 @@ jobs:
       # Pinned by version and run through npx rather than installed from a
       # package.json: nothing else in this repository is Node.
       - name: Run Biome
-        run: npx --yes @biomejs/biome@2.6.6 lint --error-on-warnings # zizmor: ignore[adhoc-packages]
+        run: npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings # zizmor: ignore[adhoc-packages]
