@@ -110,7 +110,7 @@ DOCKERHUB_IMAGE = "okxo/opencloud-scanner:latest"
 # `docker-compose.authentik.yml` pins. Keep the two together: a wizard that
 # generates a different version from the file next to it is a support case.
 AUTHENTIK_IMAGE = "ghcr.io/goauthentik/server"
-AUTHENTIK_TAG = "2026.8.5"
+AUTHENTIK_TAG = "2026.11.1"
 BLUEPRINT_DIRECTORY = Path("authentik") / "blueprints"
 BLUEPRINT_RELATIVE = BLUEPRINT_DIRECTORY / "opencloud-scanner.yaml"
 
@@ -3140,7 +3140,7 @@ def check_errors(setup: Setup, base_dir: Path | None = None) -> list[str]:
 
 
 def _authentik_release(tag: str) -> tuple[int, int, int] | None:
-    """``2026.8.5`` as a comparable tuple, or ``None`` for anything else."""
+    """``2026.11.1`` as a comparable tuple, or ``None`` for anything else."""
     match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", tag.strip())
     return (int(match[1]), int(match[2]), int(match[3])) if match else None
 
@@ -3556,10 +3556,14 @@ def _env_reference(key: str) -> str:
     return "${" + SECRET_VARIABLES[key] + ":-}"
 
 
+def _authentik_base_url(setup: Setup) -> str:
+    """Where browsers reach Authentik, without a trailing slash."""
+    return (setup.authentik_url or f"http://localhost:{setup.authentik_http_port}").rstrip("/")
+
+
 def _authentik_issuer(setup: Setup) -> str:
     """The ``iss`` claim Authentik will mint, as a string to compare against."""
-    base = (setup.authentik_url or f"http://localhost:{setup.authentik_http_port}").rstrip("/")
-    return f"{base}/application/o/{setup.authentik_slug}/"
+    return f"{_authentik_base_url(setup)}/application/o/{setup.authentik_slug}/"
 
 
 def _authentik_jwks_url(setup: Setup) -> str:
@@ -3710,6 +3714,12 @@ def _authentik_environment(setup: Setup) -> list[EnvEntry]:
         ),
         _entry("AUTHENTIK_LISTEN__HTTPS", '"0.0.0.0:9443"'),
         _entry("AUTHENTIK_LISTEN__METRICS", '"0.0.0.0:9300"'),
+        _entry(
+            "AUTHENTIK_WEB__BASE_URL",
+            f'"{_authentik_base_url(setup)}"',
+            "Where browsers reach Authentik. From 2026.11 on it does not start",
+            "without one, and an install that sets none fails.",
+        ),
         _entry(
             "AUTHENTIK_SCANNER_SLUG",
             f'"{setup.authentik_slug}"',

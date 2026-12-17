@@ -3683,3 +3683,47 @@ def test_an_operator_area_gets_the_in_place_update_and_nothing_else_does() -> No
         definition = without["services"][service]
         assert "COS_WEB_ADMIN_UPDATE_DIR" not in definition["environment"]
         assert definition["tmpfs"] == ["/tmp:size=16m"]
+
+
+def test_both_authentik_containers_are_told_their_base_url(tmp_path: Path) -> None:
+    """From 2026.11 on Authentik refuses to start an automated install without one."""
+    setup = wizard_module.Setup(deploy_authentik=True, authentik_url="https://sso.example.com/")
+    wizard_module._generate_unattended(setup)
+    wizard_module._finalise(setup)
+    wizard_module.write_files(setup, tmp_path / "docker-compose.yml", tmp_path / ".env")
+
+    document = _compose(tmp_path)
+    for name in ("authentik_server", "authentik_worker"):
+        environment = document["services"][name]["environment"]
+        assert environment["AUTHENTIK_WEB__BASE_URL"] == "https://sso.example.com"
+
+    # Left unanswered, it is the local address the stack publishes Authentik on.
+    local = wizard_module.Setup(deploy_authentik=True)
+    wizard_module._generate_unattended(local)
+    wizard_module._finalise(local)
+    environment = {
+        entry.name: entry.value for entry in wizard_module._authentik_environment(local)
+    }
+    assert environment["AUTHENTIK_WEB__BASE_URL"] == f'"http://localhost:{local.authentik_http_port}"'
+
+    # Nothing outside Authentik is handed the variable.
+    others = [
+        name
+        for name, service in document["services"].items()
+        if not name.startswith("authentik_")
+        and "AUTHENTIK_WEB__BASE_URL" in (service.get("environment") or {})
+    ]
+    assert others == []
+    assert len(document["services"]) > 2
+
+
+def test_the_shipped_authentik_compose_file_sets_a_base_url_for_both_containers() -> None:
+    """The hand-written compose file has to start 2026.11 as well as the generated one."""
+    path = Path(__file__).resolve().parents[1] / "docker" / "docker-compose.authentik.yml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for name in ("authentik_server", "authentik_worker"):
+        service = document["services"][name]
+        assert service["environment"]["AUTHENTIK_WEB__BASE_URL"] == (
+            "${AUTHENTIK_URL:-http://localhost:9000}"
+        )
+        assert service["image"].endswith(f":-{wizard_module.AUTHENTIK_TAG}}}")

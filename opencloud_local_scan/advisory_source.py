@@ -346,6 +346,29 @@ def repository_ranges(
         ranges: list[tuple[str | None, str | None]] = [(FIRST_RELEASE, fixes[0])]
         ranges.extend((_line_after(previous), fixed) for previous, fixed in pairwise(fixes))
         return ranges
+    if (
+        len(bounds) == 1
+        and bounds[0][0] in {">=", ">"}
+        and patched_bounds
+    ):
+        # '>= 5.0.0' with '9.3.0, 9.1.2, 7.2.7' only in the patched list
+        # (GHSA-wj8x-m9gv-8fw9): one fix per release line from the lower
+        # bound on. Read alone, the range has no end and the fixed 9.3.0
+        # would be reported as vulnerable.
+        operator, version = bounds[0]
+        start = version if operator == ">=" else f"{version}.1"
+        later = sorted(
+            {
+                _BOUND_PART.findall(item)[0][1]
+                for item in patched_bounds
+            },
+            key=parse_version,
+        )
+        later = [fix for fix in later if parse_version(fix) > parse_version(start)]
+        if later:
+            split: list[tuple[str | None, str | None]] = [(start, later[0])]
+            split.extend((_line_after(previous), fixed) for previous, fixed in pairwise(later))
+            return split
     introduced: str | None = None
     fixed: str | None = None
     for operator, version in bounds:

@@ -143,6 +143,11 @@ Remarques sur la pile, et sur ses différences avec celle d’origine :
   montages liés sous `docker/`.
 - **Ne montez pas `/etc/localtime` ni `/etc/timezone`** dans ces conteneurs.
   Authentik a besoin d’UTC en interne, et monter un fuseau horaire casse OAuth.
+- **`AUTHENTIK_URL` est aussi l’URL de base d’Authentik** (`AUTHENTIK_WEB__BASE_URL`).
+  Depuis 2026.11, Authentik ne démarre pas sans elle. Une pile en 2026.8 monte
+  en deux étapes : d’abord vers le dernier correctif 2026.8, puis vers 2026.11.
+  Lisez d’abord les [notes de version](https://docs.goauthentik.io/docs/releases/2026.11)
+  d’Authentik et sauvegardez la base de données.
 
 ## Envoyer des e-mails {#sending-mail}
 

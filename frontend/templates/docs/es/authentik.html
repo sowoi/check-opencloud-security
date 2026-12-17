@@ -196,6 +196,11 @@ lee</strong>, se haya seleccionado o no el servicio que la usa. Como perfil, rom
   de directorios bajo <code>docker/</code>.</li>
 <li><strong>No monte <code>/etc/localtime</code> ni <code>/etc/timezone</code></strong> en estos contenedores.
   Authentik necesita UTC internamente, y montar una zona horaria rompe OAuth.</li>
+<li><strong><code>AUTHENTIK_URL</code> es también la URL base de Authentik</strong> (<code>AUTHENTIK_WEB__BASE_URL</code>).
+  Desde 2026.11, Authentik no arranca sin ella. Una pila en 2026.8 sube en dos
+  pasos: primero al parche 2026.8 más reciente, luego a 2026.11. Lea antes las
+  <a href="https://docs.goauthentik.io/docs/releases/2026.11">notas de la versión</a> de
+  Authentik y haga una copia de seguridad de la base de datos.</li>
 </ul>
 <h2 id="sending-mail">Enviar correo</h2>
 <p>Configure SMTP antes de confiar en la recuperación de cuentas. Sin un servidor

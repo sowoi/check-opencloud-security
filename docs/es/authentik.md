@@ -142,6 +142,11 @@ Notas sobre la pila, y en qué se diferencia de la oficial:
   de directorios bajo `docker/`.
 - **No monte `/etc/localtime` ni `/etc/timezone`** en estos contenedores.
   Authentik necesita UTC internamente, y montar una zona horaria rompe OAuth.
+- **`AUTHENTIK_URL` es también la URL base de Authentik** (`AUTHENTIK_WEB__BASE_URL`).
+  Desde 2026.11, Authentik no arranca sin ella. Una pila en 2026.8 sube en dos
+  pasos: primero al parche 2026.8 más reciente, luego a 2026.11. Lea antes las
+  [notas de la versión](https://docs.goauthentik.io/docs/releases/2026.11) de
+  Authentik y haga una copia de seguridad de la base de datos.
 
 ## Enviar correo {#sending-mail}
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://github.com/sowoi/check-opencloud-security/blob/main/opencloud_local_scan/data/vulnerabilities.schema.json",
-  "updated": "2026-11-12",
+  "updated": "2026-12-17",
   "source": "bundled",
   "comment": "Local advisory database used by the built-in scanner. Entries are matched against the detected OpenCloud version using the half-open range [introduced, fixed); an advisory that affects several release lines carries one entry per line in 'ranges'. Regenerate with scripts/update_vulnerability_db.py, which only ever adds to this file - a hand written entry is never removed by a refresh.",
   "advisories": [
@@ -79,6 +79,85 @@
         {
           "introduced": "7.3.0",
           "fixed": "9.1.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5j99-3p8p-vpjm",
+      "cwe": "",
+      "title": "Unauthenticated remote DoS in web theme endpoint",
+      "description": "### Summary\r\n\r\nThrough concurrent requests ot the public web theme endpoint the service can be crashed\r\nwhich can be used to DDoS the entrire service.\r\n\r\n### Details\r\n\r\nThe web service renders its theme by merging the per-instance theme files on top of a\r\nprocess-global default map.\r\n\r\nAn unauthenticated remote attacker can crash the whole instance at will with a handful of\r\nsimultaneous requests. There is no account, no special payload and no traffic flood needed. \r\n\r\nIn the default single-bina",
+      "severity": "high",
+      "url": "https://github.com/opencloud-eu/opencloud/security/advisories/GHSA-5j99-3p8p-vpjm",
+      "introduced": "1.0.0",
+      "fixed": "4.0.9",
+      "source": "https://api.github.com/repos/opencloud-eu/opencloud/security-advisories",
+      "ranges": [
+        {
+          "introduced": "1.0.0",
+          "fixed": "4.0.9"
+        },
+        {
+          "introduced": "4.1.0",
+          "fixed": "7.2.5"
+        },
+        {
+          "introduced": "7.3.0",
+          "fixed": "9.1.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wj8x-m9gv-8fw9",
+      "cwe": "CWE-290,CWE-647",
+      "title": "Proxy authentication bypass allows unauthenticated access to any user's CalDAV/CardDAV Data",
+      "description": "### Summary\r\n\r\nAn unauthenticated attacker can read and modify the calendars and address books of any user on OpenCloud deployments that route CalDAV/CardDAV traffic through the OpenCloud proxy using `remote_user_header`. Other routes configured with\r\n`remote_user_header` are affected in the same way.\r\n\r\n### Affected configurations\r\n\r\nOnly deployments with at least one proxy route that sets `remote_user_header` (for example the CalDAV/CardDAV integration with Radicale) are vulnerable. The defaul",
+      "severity": "critical",
+      "url": "https://github.com/opencloud-eu/opencloud/security/advisories/GHSA-wj8x-m9gv-8fw9",
+      "introduced": "5.0.0",
+      "fixed": "7.2.7",
+      "source": "https://api.github.com/repos/opencloud-eu/opencloud/security-advisories",
+      "ranges": [
+        {
+          "introduced": "5.0.0",
+          "fixed": "7.2.7"
+        },
+        {
+          "introduced": "7.3.0",
+          "fixed": "9.1.2"
+        },
+        {
+          "introduced": "9.2.0",
+          "fixed": "9.3.0"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wrv2-rmfx-j2jv",
+      "cwe": "CWE-200,CWE-285",
+      "title": "User Attribute Information Disclosure in the Graph API",
+      "description": "### Summary\r\n\r\nThe Graph API user endpoints failed to consistently redact private user attributes when returning other users' data. Attribute filtering was only applied (partially) in the list endpoint (`GET /graph/v1.0/users`), while the single-user endpoints returned the full user object, including private attributes (like `userType`, group membership and role assignments), to any authenticated user, regardless of their account management permissions.\r\n  \r\nThis allowed a regular (non-privilege",
+      "severity": "medium",
+      "url": "https://github.com/opencloud-eu/opencloud/security/advisories/GHSA-wrv2-rmfx-j2jv",
+      "introduced": "1.0.0",
+      "fixed": "4.0.11",
+      "source": "https://api.github.com/repos/opencloud-eu/opencloud/security-advisories",
+      "ranges": [
+        {
+          "introduced": "1.0.0",
+          "fixed": "4.0.11"
+        },
+        {
+          "introduced": "4.1.0",
+          "fixed": "7.2.7"
+        },
+        {
+          "introduced": "7.3.0",
+          "fixed": "9.1.2"
+        },
+        {
+          "introduced": "9.2.0",
+          "fixed": "9.2.1"
         }
       ]
     }
