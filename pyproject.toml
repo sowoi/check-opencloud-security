@@ -1,6 +1,6 @@
 [project]
 name = "check-opencloud-security"
-version = "1.33.3"
+version = "1.33.4"
 description = "Check the security level of your OpenCloud instance with a built-in scanner - no API access required"
 authors = [{ name = "Massoud Ahmed" }]
 requires-python = ">=3.11"
@@ -67,7 +67,7 @@ package = true
 # A floor, so a newer local uv still runs. Every setup-uv step in CI sets
 # `resolution-strategy: lowest` and so installs exactly this version - the one
 # the docker/ images copy in. Raise it on purpose; nothing bumps it for you.
-required-version = ">=0.13.7"
+required-version = ">=0.13.15"
 
 [tool.hatch.build.targets.wheel]
 only-include = [
