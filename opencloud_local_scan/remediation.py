@@ -34,6 +34,7 @@ from typing import Any
 from .hardening import DOCS_UPDATE, describe
 from .remediation_groups import groups as grouped_changes
 from .remediation_groups import summary as grouped_summary
+from .versions import parse_version
 
 MIN_RATING = 0
 MAX_RATING = 5
@@ -98,8 +99,18 @@ def _upgrade_step(result: Mapping[str, Any], base_rating: int) -> dict[str, Any]
     if isinstance(updates, Mapping) and isinstance(updates.get("track"), str):
         track = str(updates.get("track") or "")
 
-    if target:
-        where = f" on the {track} track" if track else ""
+    where = f" on the {track} track" if track else ""
+    if target and installed and parse_version(target) == parse_version(installed):
+        # The newest release the scan knows of is the one installed, and it
+        # is still rated down: an advisory no release fixes yet. "Update from
+        # 9.3.0 to 9.3.0" sent an operator looking for a step there is none of.
+        target = ""
+        action = (
+            f"{installed} is already the newest release{where}, and no release "
+            "fixes this yet. Follow the advisory's own mitigation, and update "
+            "and scan again once a fixed release is out."
+        )
+    elif target:
         action = (
             f"Update from {installed or 'the installed release'} to {target}"
             f"{where}, then scan again."

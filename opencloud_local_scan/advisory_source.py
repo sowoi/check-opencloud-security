@@ -247,12 +247,45 @@ def _ranges(entry: dict[str, Any]) -> list[tuple[str | None, str | None]]:
 def _merged_ranges(
     previous: dict[str, Any], fetched: dict[str, Any]
 ) -> list[tuple[str | None, str | None]]:
-    """Preserve every known affected range when a feed revises an advisory."""
+    """
+    Preserve every known affected range when a feed revises an advisory.
+
+    One revision is not a withdrawal: a known range the fetched ranges
+    *refine*. They start where it starts and all end inside it, so the feed
+    has only named fixes within it - the backports of GHSA-p6cc-4vh9-2hjq, or
+    the fixes GHSA-wj8x-m9gv-8fw9 listed only as patched versions, which an
+    older parser had read as "5.0.0, never fixed". Keeping that range beside
+    its refinement would go on reporting the fixed releases as vulnerable
+    for the life of a deployment. A fetched range that starts later than a
+    known one is still a withdrawal nobody reviewed, and both are kept (ADR
+    0017, ADR 0082).
+    """
+    fresh = _ranges(fetched)
     merged: list[tuple[str | None, str | None]] = []
-    for version_range in [*_ranges(previous), *_ranges(fetched)]:
+    for version_range in [
+        *(item for item in _ranges(previous) if not _refined_by(item, fresh)),
+        *fresh,
+    ]:
         if version_range not in merged:
             merged.append(version_range)
     return merged
+
+
+def _refined_by(
+    known: tuple[str | None, str | None], fresh: list[tuple[str | None, str | None]]
+) -> bool:
+    """Whether ``fresh`` starts where ``known`` does and stays inside it."""
+    start, end = known
+    if not start or known in fresh:
+        return False
+    if not any(low == start for low, _ in fresh):
+        return False
+    for low, high in fresh:
+        if not low or parse_version(low) < parse_version(start):
+            return False
+        if end is not None and (high is None or parse_version(high) > parse_version(end)):
+            return False
+    return True
 
 
 def fetch_repository_records(

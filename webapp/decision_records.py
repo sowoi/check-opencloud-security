@@ -89,4 +89,5 @@ RECORDS: tuple[tuple[str, str, str, str], ...] = (
     ("0079", "0079-a-finding-is-new-only-if-the-earlier-scan-could-have-reported-it", "A finding is new only if the earlier scan could have reported it", "Accepted"),
     ("0080", "0080-a-version-bump-is-the-whole-release-pull-request", "A version bump is the whole release pull request", "Accepted"),
     ("0081", "0081-the-bundled-key-value-store-is-valkey", "The bundled key-value store is Valkey", "Proposed"),
+    ("0082", "0082-a-fix-named-inside-a-known-range-refines-it", "A fix named inside a known advisory range refines it", "Accepted"),
 )
