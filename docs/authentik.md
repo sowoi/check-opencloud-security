@@ -136,6 +136,11 @@ Notes on the stack, and where it differs from the upstream one:
   `docker/`.
 - **Do not mount `/etc/localtime` or `/etc/timezone`** into these containers.
   Authentik needs UTC internally, and mounting a timezone breaks OAuth.
+- **`AUTHENTIK_URL` is also Authentik's own base URL** (`AUTHENTIK_WEB__BASE_URL`).
+  From 2026.11 on Authentik does not start without one. A stack on 2026.8
+  moves up in two steps: first to the newest 2026.8 patch, then to 2026.11.
+  Read Authentik's [release notes](https://docs.goauthentik.io/docs/releases/2026.11)
+  first and back up the database before the second step.
 
 ## Sending mail
 

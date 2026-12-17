@@ -132,6 +132,12 @@ solche Variablen in jeder eingelesenen Datei, selbst bei nicht gewählten Profil
   <code>authentik_templates</code> und <code>authentik_certs</code>.</li>
 <li>Belasse die interne Zeitzone bei UTC und binde keine lokale
   <code>/etc/localtime</code> oder <code>/etc/timezone</code> ein.</li>
+<li><strong><code>AUTHENTIK_URL</code> ist auch Authentiks eigene Basis-URL</strong>
+  (<code>AUTHENTIK_WEB__BASE_URL</code>). Ab 2026.11 startet Authentik nicht ohne sie.
+  Ein Stack auf 2026.8 geht in zwei Schritten hoch: erst auf den neuesten
+  2026.8-Patch, dann auf 2026.11. Lies vorher Authentiks
+  <a href="https://docs.goauthentik.io/docs/releases/2026.11">Release Notes</a> und
+  sichere die Datenbank.</li>
 </ul>
 <h2 id="sending-mail">E-Mail-Versand einrichten</h2>
 <p>Richte SMTP ein, damit Passwort-Wiederherstellungslinks zugestellt werden

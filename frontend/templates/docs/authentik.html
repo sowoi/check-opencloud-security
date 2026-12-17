@@ -190,6 +190,11 @@ would break <code>docker compose up</code> for everybody who never wanted Authen
   <code>docker/</code>.</li>
 <li><strong>Do not mount <code>/etc/localtime</code> or <code>/etc/timezone</code></strong> into these containers.
   Authentik needs UTC internally, and mounting a timezone breaks OAuth.</li>
+<li><strong><code>AUTHENTIK_URL</code> is also Authentik's own base URL</strong> (<code>AUTHENTIK_WEB__BASE_URL</code>).
+  From 2026.11 on Authentik does not start without one. A stack on 2026.8
+  moves up in two steps: first to the newest 2026.8 patch, then to 2026.11.
+  Read Authentik's <a href="https://docs.goauthentik.io/docs/releases/2026.11">release notes</a>
+  first and back up the database before the second step.</li>
 </ul>
 <h2 id="sending-mail">Sending mail</h2>
 <p>Configure SMTP before relying on account recovery. Without an external mail server,

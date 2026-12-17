@@ -197,6 +197,11 @@ n’ont jamais voulu d’Authentik.</p>
   montages liés sous <code>docker/</code>.</li>
 <li><strong>Ne montez pas <code>/etc/localtime</code> ni <code>/etc/timezone</code></strong> dans ces conteneurs.
   Authentik a besoin d’UTC en interne, et monter un fuseau horaire casse OAuth.</li>
+<li><strong><code>AUTHENTIK_URL</code> est aussi l’URL de base d’Authentik</strong> (<code>AUTHENTIK_WEB__BASE_URL</code>).
+  Depuis 2026.11, Authentik ne démarre pas sans elle. Une pile en 2026.8 monte
+  en deux étapes : d’abord vers le dernier correctif 2026.8, puis vers 2026.11.
+  Lisez d’abord les <a href="https://docs.goauthentik.io/docs/releases/2026.11">notes de version</a>
+  d’Authentik et sauvegardez la base de données.</li>
 </ul>
 <h2 id="sending-mail">Envoyer des e-mails</h2>
 <p>Configurez SMTP avant de compter sur la récupération de compte. Sans serveur de

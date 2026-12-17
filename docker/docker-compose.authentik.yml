@@ -296,7 +296,7 @@ services:
       - no-new-privileges:true
 
   authentik_server:
-    image: "${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.5}"
+    image: "${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.11.1}"
     container_name: opencloud-scan-authentik
     restart: unless-stopped
     command: server
@@ -310,6 +310,9 @@ services:
       AUTHENTIK_POSTGRESQL__USER: "${AUTHENTIK_PG_USER:-authentik}"
       AUTHENTIK_POSTGRESQL__PASSWORD: "${AUTHENTIK_PG_PASS}"
       AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      # Where browsers reach Authentik. From 2026.11 on Authentik does not
+      # start without a base URL.
+      AUTHENTIK_WEB__BASE_URL: "${AUTHENTIK_URL:-http://localhost:9000}"
       # Mail. Authentik sends a message for a password recovery, an invitation
       # and an expiring-password notice, and every one of those is a page that
       # says "check your inbox" for a mail that never arrives when this is
@@ -375,7 +378,7 @@ services:
       - no-new-privileges:true
 
   authentik_worker:
-    image: "${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.5}"
+    image: "${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.11.1}"
     container_name: opencloud-scan-authentik-worker
     restart: unless-stopped
     command: worker
@@ -389,6 +392,9 @@ services:
       AUTHENTIK_POSTGRESQL__USER: "${AUTHENTIK_PG_USER:-authentik}"
       AUTHENTIK_POSTGRESQL__PASSWORD: "${AUTHENTIK_PG_PASS}"
       AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      # Where browsers reach Authentik. From 2026.11 on Authentik does not
+      # start without a base URL.
+      AUTHENTIK_WEB__BASE_URL: "${AUTHENTIK_URL:-http://localhost:9000}"
       # Mail. Authentik sends a message for a password recovery, an invitation
       # and an expiring-password notice, and every one of those is a page that
       # says "check your inbox" for a mail that never arrives when this is

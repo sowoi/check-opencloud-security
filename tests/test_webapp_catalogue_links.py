@@ -34,10 +34,10 @@ from webapp.tasks import run_scan
 IDENTIFIER = "b6f2c0c5-1c4b-4f4e-9a3b-0d3f8b7c1a20"
 
 # The report below must have no advisory section, and the bundled database
-# only ever grows: the fake's stock 7.2.3 gained one in November 2026. So the
-# instance runs a release no bundled advisory covers, and the test says so
-# plainly when that stops being true.
-UNAFFECTED_RELEASE = "9.1.0"
+# only ever grows: the fake's stock 7.2.3 gained one in November 2026 and
+# 9.1.0 two in December. So the instance runs a release no bundled advisory
+# covers, and the test says so plainly when that stops being true.
+UNAFFECTED_RELEASE = "9.3.0"
 
 
 @pytest.fixture

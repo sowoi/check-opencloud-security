@@ -22,7 +22,35 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
   picks up the fixed release on its own; the plugin image does not install
   the `signing` extra. This also turns the Supply-chain checks green again.
 
+### Changed
+
+- **The signed-in stack runs authentik 2026.11.1.** The setup wizard and
+  `docker/docker-compose.authentik.yml` pinned 2026.8.5; `AUTHENTIK_TAG`
+  still overrides it. 2026.11 does not start without a base URL, so both
+  Authentik containers now get `AUTHENTIK_WEB__BASE_URL`: the wizard's
+  Authentik address, and `AUTHENTIK_URL` in the hand-written compose file.
+  None of the stack's blueprints use what 2026.11 removed (`set_password()`
+  in expressions, property mappings returning something other than a
+  dictionary, tenants, RAC endpoints). A stack the wizard generated earlier
+  keeps its 2026.8 pin: a new series is pointed out, not taken. Move it to
+  2026.8.7 first, read authentik's 2026.11 release notes, back up its
+  database, then answer the image tag question with 2026.11.1.
+
 ### Fixed
+
+- **A repository advisory with only a lower bound ends at its fixes again.**
+  OpenCloud published GHSA-wj8x-m9gv-8fw9 (critical, CalDAV/CardDAV proxy
+  authentication bypass) as `>= 5.0.0` and named the fixes 9.3.0, 9.1.2 and
+  7.2.7 only in its patched list. `repository_ranges` read the patched list
+  only when every bound was an upper one, so the advisory had no end and
+  covered every release from 5.0.0 on - the patched ones included, and the
+  versions the advisory tests invent. The daily advisory database workflow
+  failed on that since 2026-12-08, and the web application's own refresh
+  rated patched instances as critically vulnerable. A lone lower bound now
+  ends at each patched version above it, one range per release line, as an
+  upper bound with backports already did. The bundled database carries the
+  advisory and two more from 2026-12-08 (GHSA-5j99-3p8p-vpjm,
+  GHSA-wrv2-rmfx-j2jv).
 
 - **The release schedule refresh reads the lifecycle page again.** The
   OpenCloud documentation now serves that page minified, without the end

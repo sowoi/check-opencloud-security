@@ -86,6 +86,12 @@ Hinweise zum Aufbau:
   `authentik_templates` und `authentik_certs`.
 - Belasse die interne Zeitzone bei UTC und binde keine lokale
   `/etc/localtime` oder `/etc/timezone` ein.
+- **`AUTHENTIK_URL` ist auch Authentiks eigene Basis-URL**
+  (`AUTHENTIK_WEB__BASE_URL`). Ab 2026.11 startet Authentik nicht ohne sie.
+  Ein Stack auf 2026.8 geht in zwei Schritten hoch: erst auf den neuesten
+  2026.8-Patch, dann auf 2026.11. Lies vorher Authentiks
+  [Release Notes](https://docs.goauthentik.io/docs/releases/2026.11) und
+  sichere die Datenbank.
 
 ## E-Mail-Versand einrichten {#sending-mail}
 
