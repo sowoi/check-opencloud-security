@@ -62,8 +62,8 @@ jobs:
 
       - name: Install hadolint
         env:
-          HADOLINT_VERSION: "2.16.1"
-          HADOLINT_SHA256: "a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
+          HADOLINT_VERSION: "2.17.0"
+          HADOLINT_SHA256: "f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3"
         run: |
           curl -fsSL --retry 5 --retry-delay 5 -o /tmp/hadolint \
             "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-x86_64"
@@ -110,4 +110,4 @@ jobs:
       # Pinned by version and run through npx rather than installed from a
       # package.json: nothing else in this repository is Node.
       - name: Run Biome
-        run: npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings # zizmor: ignore[adhoc-packages]
+        run: npx --yes @biomejs/biome@2.6.12 lint --error-on-warnings # zizmor: ignore[adhoc-packages]

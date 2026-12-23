@@ -12,6 +12,25 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ## [Unreleased]
 
+### Changed
+
+- **The CI tools are current again** (#215). Four pins were behind their
+  latest release. Each is raised wherever it is written (workflows,
+  `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, the preflight skill,
+  `docker/`):
+  - ruff 0.17.7 → 0.17.8
+  - Biome 2.6.11 → 2.6.12, including the schema in `biome.jsonc`
+  - hadolint 2.16.1 → 2.17.0
+  - uv 0.13.15 → 0.14.0, as `required-version` and in the `docker/` images
+    alike
+
+  The SHA-256 of the hadolint binary is the digest GitHub records for the
+  release asset, checked against the downloaded file and the release's
+  `checksums.sha256`. The new ruff, Biome and hadolint find nothing in the
+  repository, and `uv.lock` is unchanged. A local uv older than 0.14.0 now
+  refuses to run here; on macOS and Windows, uv 0.14 trusts the system
+  certificate store instead of its own bundle.
+
 ## [1.33.6] - 2026-12-23
 
 ### Changed
