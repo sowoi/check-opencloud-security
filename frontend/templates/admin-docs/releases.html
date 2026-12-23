@@ -31,6 +31,7 @@
 
 <nav class="docs-toc card section-gap" aria-label="{{ t('docs.guide.toc.aria') }}" data-reveal>
   <p class="kicker">{{ t('docs.guide.toc.heading') }}</p>
+  <a href="#1336-this-release" lang="en">[1.33.6] - this release</a>
   <a href="#1335-2026-12-17" lang="en">[1.33.5] - 2026-12-17</a>
   <a href="#1334-2026-12-17" lang="en">[1.33.4] - 2026-12-17</a>
   <a href="#1333-2026-12-17" lang="en">[1.33.3] - 2026-12-17</a>
@@ -40,10 +41,22 @@
   <a href="#1322-2026-11-05" lang="en">[1.32.2] - 2026-11-05</a>
   <a href="#1321-2026-11-04" lang="en">[1.32.1] - 2026-11-04</a>
   <a href="#1320-2026-10-19" lang="en">[1.32.0] - 2026-10-19</a>
-  <a href="#1313-2026-10-19" lang="en">[1.31.3] - 2026-10-19</a>
 </nav>
 
 <article class="docs-article card section-gap" data-reveal lang="en">
+<h2 id="1336-this-release">[1.33.6] - this release</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The signed-in stack runs Postgres 18.7.</strong> The setup wizard and
+  <code>docker/docker-compose.authentik.yml</code> pinned <code>postgres:18.6-alpine</code> for
+  authentik's database; 18.7 is the PostgreSQL project's current security
+  release for that line and fixes CVE-2026-120145 among others. It is a minor
+  update: the data directory stays as it is and no dump and restore is needed.
+  <strong>Upgrade note:</strong> a stack the wizard generated earlier keeps the tag it wrote,
+  and Watchtower cannot move a pinned tag. Change the image line of
+  <code>authentik_postgresql</code> to <code>postgres:18.7-alpine</code>, take a <code>pg_dumpall</code> first,
+  then run <code>docker compose up -d</code>.</li>
+</ul>
 <h2 id="1335-2026-12-17">[1.33.5] - 2026-12-17</h2>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -67,7 +80,7 @@
   target version.</li>
 </ul>
 <h2 id="1334-2026-12-17">[1.33.4] - 2026-12-17</h2>
-<h3 id="changed">Changed</h3>
+<h3 id="changed_1">Changed</h3>
 <ul>
 <li><strong>The CI tools are current again</strong> (#209). <code>scripts/check_tool_pins.py</code>
   found seven pins behind their latest release. Each is raised wherever it
@@ -102,7 +115,7 @@
   picks up the fixed release on its own; the plugin image does not install
   the <code>signing</code> extra. This also turns the Supply-chain checks green again.</li>
 </ul>
-<h3 id="changed_1">Changed</h3>
+<h3 id="changed_2">Changed</h3>
 <ul>
 <li><strong>The signed-in stack runs authentik 2026.11.1.</strong> The setup wizard and
   <code>docker/docker-compose.authentik.yml</code> pinned 2026.8.5; <code>AUTHENTIK_TAG</code>
@@ -164,7 +177,7 @@
   their translations).</li>
 </ul>
 <h2 id="1332-2026-11-12">[1.33.2] - 2026-11-12</h2>
-<h3 id="changed_2">Changed</h3>
+<h3 id="changed_3">Changed</h3>
 <ul>
 <li><strong>The advisory database knows GHSA-p6cc-4vh9-2hjq.</strong> OpenCloud published
   it as "DDoS Attac Vector through Crash in Search Service": an
@@ -210,7 +223,7 @@
   covers and fail with a clear message if one ever does.</li>
 </ul>
 <h2 id="1331-2026-11-10">[1.33.1] - 2026-11-10</h2>
-<h3 id="changed_3">Changed</h3>
+<h3 id="changed_4">Changed</h3>
 <ul>
 <li><strong>The guides read more plainly.</strong> Around 300 sentences in the public and
   operator documentation - English, German, French and Spanish - lost
@@ -231,7 +244,7 @@
   6 and later, beside the existing <code>playwright</code> rule.</li>
 </ul>
 <h2 id="1330-2026-11-10">[1.33.0] - 2026-11-10</h2>
-<h3 id="changed_4">Changed</h3>
+<h3 id="changed_5">Changed</h3>
 <ul>
 <li><strong>The bundled stacks run Valkey instead of Redis.</strong> Every compose file, the
   stack <code>docker/setup-wizard.py</code> generates and the CI test service now use
@@ -292,7 +305,7 @@
   browser build. Outside the sandbox the Firefox browser tests pass.</li>
 </ul>
 <h2 id="1322-2026-11-05">[1.32.2] - 2026-11-05</h2>
-<h3 id="changed_5">Changed</h3>
+<h3 id="changed_6">Changed</h3>
 <ul>
 <li><strong>A failed browser test leaves a Playwright trace.</strong> In CI a Firefox
   run once timed out loading <code>/api</code>, a page the same run had just loaded
@@ -452,7 +465,7 @@
   PyPI package never pinned pyasn1, and the plugin image does not install the
   <code>signing</code> extra.</li>
 </ul>
-<h3 id="changed_6">Changed</h3>
+<h3 id="changed_7">Changed</h3>
 <ul>
 <li><strong>Dependabot updates every <code>github/codeql-action</code> step in one pull
   request.</strong> The <code>init</code>, <code>analyze</code> and <code>upload-sarif</code> steps must run the same
@@ -475,7 +488,7 @@
   run the suite on 3.11 to 3.15, and the packaged launchers try
   <code>python3.15</code> first after <code>python3</code>.</li>
 </ul>
-<h3 id="changed_7">Changed</h3>
+<h3 id="changed_8">Changed</h3>
 <ul>
 <li><strong>The container images run Python 3.15.</strong> Both images are built from
   <code>python:3.15-slim</code> and install with uv 0.13.1 instead of 0.11.31.</li>
@@ -490,54 +503,6 @@
   and the plugin installs with pipx on a newer Python instead. The RPM stays
   unversioned, and its launchers find RHEL 9's <code>python3.11</code> or <code>python3.12</code>.
   See <a href="/documentation/installation#the-interpreter-it-uses">The interpreter it uses</a>.</li>
-</ul>
-<h2 id="1313-2026-10-19">[1.31.3] - 2026-10-19</h2>
-<h3 id="security_2">Security</h3>
-<ul>
-<li><strong>The container images ship urllib3 2.8.0.</strong> <code>uv.lock</code> pinned urllib3
-  2.7.0 (PYSEC-2026-4175, -4176, -4177), and since 1.31.1 the container
-  images install exactly what <code>uv.lock</code> pins. The PyPI package does not pin
-  urllib3 and picks up the fixed release on its own. The lock also moves
-  virtualenv from 21.7.7 to 21.14.11 (PYSEC-2026-4011 to -4014); it is a
-  development dependency that no image or package contains.</li>
-</ul>
-<h3 id="changed_8">Changed</h3>
-<ul>
-<li><strong>Every locked dependency is on its newest release.</strong> <code>uv lock --upgrade</code>
-  moved the whole set in <code>uv.lock</code>, which the container images install and
-  CI tests against - among them mcp 2.3.0, pydantic 2.14.1, starlette 1.7.0
-  (1.9.0 on newer Pythons), uvicorn 0.54.0, idna 3.20, pyjwt 2.15.1 and mypy
-  2.4.0. The runtime ranges in <code>pyproject.toml</code> are unchanged, so a
-  <code>pip install</code> accepts the same versions as before. <code>pip-audit</code> finds no
-  known vulnerability in the new set. Only the test dependency playwright is
-  held below 1.64, in <code>pyproject.toml</code> and for Dependabot: the WebKit it
-  ships reports a Content-Security-Policy violation for the browser's own
-  stylesheet of every <code>&lt;select&gt;</code>, so every browser test of a page with a
-  language picker failed.</li>
-<li><strong>The signed-in stack runs authentik 2026.8.4.</strong> The setup wizard and
-  <code>docker/docker-compose.authentik.yml</code> pinned 2026.8.2; <code>AUTHENTIK_TAG</code>
-  still overrides it. Redis 8.10 and Postgres 18.6 were already current.</li>
-<li><strong>Every GitHub Action is on its newest release, still pinned by commit.</strong>
-  setup-uv 10.3.0, setup-node 7.1.0, upload-artifact 7.0.2,
-  download-artifact 8.0.2, setup-buildx-action 4.4.1 and codeql-action
-  4.39.0; the diagram workflow renders with mermaid-cli 12.0.0.</li>
-</ul>
-<h3 id="fixed_6">Fixed</h3>
-<ul>
-<li><strong>An automated release-schedule pull request no longer fails CI.</strong> The
-  weekly refresh rewrote the release table in <code>README.md</code> but not the
-  <code>/documentation</code> page generated from it, so the unit tests and every nox
-  session failed on a stale <code>reference.html</code>. The workflow now regenerates
-  that page and its sitemap revision and commits them with the refresh; the
-  architecture-diagram refresh likewise updates the copy the frontend serves.</li>
-<li><strong>CI no longer breaks when a new ruff is released.</strong> The workflow ran
-  whatever ruff was newest, and 0.17 flagged two <code>noqa</code> comments for a rule
-  the project never enables. The comments are gone and the workflow pins
-  <code>ruff@0.17.1</code>, like zizmor and Biome already are.</li>
-<li><strong>A waiver test no longer expires with the calendar.</strong> It built its waivers
-  from a fixed date but scanned with the real clock, so from 4 October 2026
-  one of them was already expired in the scan and the test failed on every
-  run.</li>
 </ul>
 </article>
 {% endblock %}
