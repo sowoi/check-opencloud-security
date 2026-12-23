@@ -130,7 +130,7 @@ Remarques sur la pile, et sur ses différences avec celle d’origine :
   sa file de tâches dans PostgreSQL depuis la version 2025.10. Le Redis du
   scanner est un cache sans persistance avec une politique d’éviction : ce
   serait le mauvais choix même si Authentik en avait besoin.
-- **PostgreSQL est `postgres:18.6-alpine`**, fixé à cette version, et
+- **PostgreSQL est `postgres:18.7-alpine`**, fixé à cette version, et
   séparé de tout ce que vous exécutez par ailleurs. Authentik lui-même n’a
   **pas d’image Alpine** : `ghcr.io/goauthentik/server` n’est publié qu’en
   version basée sur Debian, sans variante possible.

@@ -130,7 +130,7 @@ Notas sobre la pila, y en qué se diferencia de la oficial:
   y su cola de tareas en PostgreSQL. El Redis propio del escáner es una caché
   sin persistencia y con política de desalojo, y sería lo último a lo que
   apuntarlo aunque lo necesitara.
-- **PostgreSQL es `postgres:18.6-alpine`**, fijado y no flotante, e
+- **PostgreSQL es `postgres:18.7-alpine`**, fijado y no flotante, e
   independiente de cualquier otra cosa que ejecute. Authentik en sí **no tiene
   imagen Alpine**: `ghcr.io/goauthentik/server` solo se publica basado en
   Debian, y no hay ninguna variante a la que cambiar.

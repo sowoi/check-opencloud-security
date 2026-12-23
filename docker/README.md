@@ -587,7 +587,7 @@ are the same ones the web application checks tokens against, so the two sides
 agree without anything being copied between them. The blueprint provisions
 once (`state: created`) and then leaves your edits alone.
 
-Authentik brings its own PostgreSQL - `postgres:18.6-alpine` - and needs no
+Authentik brings its own PostgreSQL - `postgres:18.7-alpine` - and needs no
 Redis of its own; it has kept sessions, caching and its task queue in the
 database since 2025.10. The scanner's Redis is a cache with no persistence and
 an eviction policy, and is not a substitute for it. Authentik itself has no

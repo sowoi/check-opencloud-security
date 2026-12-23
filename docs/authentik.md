@@ -124,7 +124,7 @@ Notes on the stack, and where it differs from the upstream one:
   queue in PostgreSQL since 2025.10. The scanner's own Redis is a cache with
   no persistence and an eviction policy, and would be the wrong thing to point
   it at even if it did.
-- **PostgreSQL is `postgres:18.6-alpine`**, pinned rather than floating, and
+- **PostgreSQL is `postgres:18.7-alpine`**, pinned rather than floating, and
   separate from anything else you run. Authentik itself has **no Alpine
   image** - `ghcr.io/goauthentik/server` is published Debian-based only, and
   there is no variant to switch to.
