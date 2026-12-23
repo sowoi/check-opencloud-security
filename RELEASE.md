@@ -1,22 +1,13 @@
-## check-opencloud-security 1.33.5
+## check-opencloud-security 1.33.6
 
-### Fixed
+### Changed
 
-- **A patched release is no longer rated critical by a range stored before the
-  fix.** The repository parser before 1.33.3 read GHSA-wj8x-m9gv-8fw9
-  (`>= 5.0.0`, fixes only in the patched list) as "5.0.0, never fixed". A web
-  application that refreshed in that window stored the open-ended range in
-  Redis, and because a refresh keeps every range it has seen (ADR 0017),
-  the corrected ranges were only added beside it: 9.3.0, the patched and
-  newest rolling release, was still told to update away from a critical
-  advisory. The same kept an old `1.0.0 up to 9.1.0` range of
-  GHSA-p6cc-4vh9-2hjq that flagged the patched 7.2.5. A known range is now
-  replaced when the feed's ranges start where it starts and all end inside
-  it - the feed has named fixes within it - on a refresh and when the
-  bundled file is merged on read, so an upgraded deployment is right before
-  its next refresh. A range whose start moves later is still kept. See
-  [ADR 0082](adr/0082-a-fix-named-inside-a-known-range-refines-it.md).
-- **The update step no longer says "Update from 9.3.0 to 9.3.0".** When the
-  newest release the scan knows of is the installed one and it is still
-  rated down, the step says that no release fixes it yet and names no
-  target version.
+- **The signed-in stack runs Postgres 18.7.** The setup wizard and
+  `docker/docker-compose.authentik.yml` pinned `postgres:18.6-alpine` for
+  authentik's database; 18.7 is the PostgreSQL project's current security
+  release for that line and fixes CVE-2026-120145 among others. It is a minor
+  update: the data directory stays as it is and no dump and restore is needed.
+  **Upgrade note:** a stack the wizard generated earlier keeps the tag it wrote,
+  and Watchtower cannot move a pinned tag. Change the image line of
+  `authentik_postgresql` to `postgres:18.7-alpine`, take a `pg_dumpall` first,
+  then run `docker compose up -d`.

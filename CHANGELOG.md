@@ -12,6 +12,8 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ## [Unreleased]
 
+## [1.33.6] - 2026-12-23
+
 ### Changed
 
 - **The signed-in stack runs Postgres 18.7.** The setup wizard and
