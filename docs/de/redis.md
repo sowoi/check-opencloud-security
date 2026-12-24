@@ -4,7 +4,7 @@ Redis speichert Warteschlange, Scanstatus, Ergebnisse und gemeinsam genutzte Bet
 
 Er gilt für die [Webanwendung](../../webapp/README.md). Das CLI-Plugin benötigt kein Redis; es verbindet sich direkt mit OpenCloud und beendet sich nach dem Scan.
 
-Die mitgelieferten Stacks nutzen **Valkey** (`valkey/valkey:9.1-alpine`), die BSD-lizenzierte Weiterführung von Redis. Das Protokoll ist dasselbe: Der Dienst heißt weiterhin `redis`, und `COS_WEB_REDIS_URL` behält das Schema `redis://`. Hast du mit dem Wizard Persistenz eingeschaltet, leere das Datenverzeichnis oder Volume einmal vor dem ersten Valkey-Start, denn Valkey lädt keine Datendatei von Redis 8.
+Die mitgelieferten Stacks nutzen **Valkey** (`valkey/valkey:9.2-alpine`), die BSD-lizenzierte Weiterführung von Redis. Das Protokoll ist dasselbe: Der Dienst heißt weiterhin `redis`, und `COS_WEB_REDIS_URL` behält das Schema `redis://`. Hast du mit dem Wizard Persistenz eingeschaltet, leere das Datenverzeichnis oder Volume einmal vor dem ersten Valkey-Start, denn Valkey lädt keine Datendatei von Redis 8.
 
 Für den Passwortschutz der mitgelieferten Compose-Bereitstellung setze `COS_REDIS_PASSWORD` in `docker/.env` und wende die Konfiguration mit `docker compose up -d` an.
 

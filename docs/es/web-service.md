@@ -902,7 +902,7 @@ espacio de nombres de usuario, que es usted, y sin sudo:
 
 ```bash
 docker run --rm --user 0 --entrypoint chown \
-  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.1-alpine 10001 /target
+  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.2-alpine 10001 /target
 ```
 
 Manténgalo separado de un directorio de datos de Redis: Redis escribe como uid

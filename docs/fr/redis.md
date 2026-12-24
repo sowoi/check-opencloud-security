@@ -9,7 +9,7 @@ Ce guide concerne l’**application web** dans [`webapp/`](../../webapp/README.m
 en ligne de commande n’utilise pas Redis : `check-opencloud-security` contacte une
 instance OpenCloud, affiche une ligne puis se termine.
 
-Les piles fournies utilisent **Valkey** (`valkey/valkey:9.1-alpine`), la
+Les piles fournies utilisent **Valkey** (`valkey/valkey:9.2-alpine`), la
 continuation sous licence BSD de Redis. Le protocole est le même : le service
 s’appelle toujours `redis` et `COS_WEB_REDIS_URL` garde le schéma `redis://`.
 Si vous avez activé la persistance avec l’assistant, videz une fois le

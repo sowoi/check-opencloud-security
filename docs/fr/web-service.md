@@ -886,7 +886,7 @@ de noms utilisateur, c’est-à-dire vous, et sans sudo :
 
 ```bash
 docker run --rm --user 0 --entrypoint chown \
-  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.1-alpine 10001 /target
+  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.2-alpine 10001 /target
 ```
 
 Séparez-le d’un répertoire de données Redis : Redis écrit avec l’uid 999, et un

@@ -40,7 +40,7 @@ perte de connexion.</p>
 <p>Ce guide concerne l’<strong>application web</strong> dans <a href="https://github.com/sowoi/check-opencloud-security/blob/main/webapp/README.md"><code>webapp/</code></a>. Le plugin
 en ligne de commande n’utilise pas Redis : <code>check-opencloud-security</code> contacte une
 instance OpenCloud, affiche une ligne puis se termine.</p>
-<p>Les piles fournies utilisent <strong>Valkey</strong> (<code>valkey/valkey:9.1-alpine</code>), la
+<p>Les piles fournies utilisent <strong>Valkey</strong> (<code>valkey/valkey:9.2-alpine</code>), la
 continuation sous licence BSD de Redis. Le protocole est le même : le service
 s’appelle toujours <code>redis</code> et <code>COS_WEB_REDIS_URL</code> garde le schéma <code>redis://</code>.
 Si vous avez activé la persistance avec l’assistant, videz une fois le
