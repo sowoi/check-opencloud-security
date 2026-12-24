@@ -8,7 +8,7 @@ It applies to the **web application** in [`webapp/`](../webapp/README.md).
 The command line plugin does not use Redis at all: `check-opencloud-security`
 talks to an OpenCloud instance, prints a line and exits.
 
-The bundled stacks run **Valkey** (`valkey/valkey:9.1-alpine`), the
+The bundled stacks run **Valkey** (`valkey/valkey:9.2-alpine`), the
 BSD-licensed continuation of Redis. It speaks the same protocol, so this page
 says Redis for the protocol and for any compatible server you bring yourself,
 the service is still called `redis`, and `COS_WEB_REDIS_URL` keeps its

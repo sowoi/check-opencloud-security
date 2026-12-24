@@ -44,7 +44,7 @@ jobs:
     # which is what happens on a machine with no Redis.
     services:
       redis:
-        image: valkey/valkey:9.1-alpine
+        image: valkey/valkey:9.2-alpine
         ports:
           - 6379:6379
         options: >-

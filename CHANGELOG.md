@@ -14,6 +14,8 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ### Changed
 
+- **Valkey is `valkey/valkey:9.2-alpine`** instead of `valkey/valkey:9.1-alpine`, everywhere the
+  image is named. Valkey 9.1 has an announced end of support (2031-05-19).
 - **The CI tools are current again** (#215). Four pins were behind their
   latest release. Each is raised wherever it is written (workflows,
   `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, the preflight skill,

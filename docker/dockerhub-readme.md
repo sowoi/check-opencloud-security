@@ -120,7 +120,7 @@ are most of the reason the wizard exists:
 ```yaml
 services:
   redis:
-    image: valkey/valkey:9.1-alpine
+    image: valkey/valkey:9.2-alpine
     command: >
       valkey-server --save "" --appendonly no
       --maxmemory 256mb --maxmemory-policy allkeys-lru
@@ -232,7 +232,7 @@ REDIS_PASSWORD="$(openssl rand -base64 36 | tr -d '/+=')"
 
 docker run -d --name opencloud-scanner-redis \
   --network opencloud-scanner-internal \
-  valkey/valkey:9.1-alpine valkey-server --save "" --appendonly no \
+  valkey/valkey:9.2-alpine valkey-server --save "" --appendonly no \
   --maxmemory 256mb --maxmemory-policy allkeys-lru \
   --requirepass "$REDIS_PASSWORD"
 

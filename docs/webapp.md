@@ -842,7 +842,7 @@ root, which is you, and without sudo:
 
 ```bash
 docker run --rm --user 0 --entrypoint chown \
-  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.1-alpine 10001 /target
+  -v /srv/opencloud-scan/audit:/target valkey/valkey:9.2-alpine 10001 /target
 ```
 
 Keep it apart from a Redis data directory: Redis writes as uid 999, and one

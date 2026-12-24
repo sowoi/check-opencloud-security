@@ -10,7 +10,7 @@ complemento de línea de comandos no usa Redis en absoluto:
 `check-opencloud-security` se comunica con una instancia de OpenCloud, imprime
 una línea y termina.
 
-Las pilas incluidas usan **Valkey** (`valkey/valkey:9.1-alpine`), la
+Las pilas incluidas usan **Valkey** (`valkey/valkey:9.2-alpine`), la
 continuación con licencia BSD de Redis. El protocolo es el mismo: el servicio
 sigue llamándose `redis` y `COS_WEB_REDIS_URL` conserva el esquema `redis://`.
 Si activó la persistencia con el asistente, vacíe una vez el directorio o el

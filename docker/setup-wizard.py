@@ -194,7 +194,7 @@ REDIS_IMAGE_UID = 999
 # The Redis image the stack runs. Named once because it is also what fixes the
 # ownership of a bind mount on a rootless Docker: it is pulled anyway, so the
 # command costs no download of an image nobody asked for.
-REDIS_IMAGE = "valkey/valkey:9.1-alpine"
+REDIS_IMAGE = "valkey/valkey:9.2-alpine"
 
 # How the Docker daemon runs. It matters for exactly one thing here, and it is
 # the thing that decides whether a bind mount is writable: on a rootless

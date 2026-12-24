@@ -362,7 +362,7 @@ services:
   redis:
     # Valkey, the BSD-licensed continuation of Redis: same protocol, same
     # client, so the service keeps its name and COS_WEB_REDIS_URL its scheme.
-    image: valkey/valkey:9.1-alpine
+    image: valkey/valkey:9.2-alpine
     container_name: opencloud-scan-redis
     restart: unless-stopped
     # No persistence: nothing here is worth surviving a restart, and a dump
