@@ -32,6 +32,7 @@
   <a href="#behind-a-reverse-proxy" lang="de">Betrieb hinter einem Reverse Proxy</a>
   <a href="#backing-it-up" lang="de">Sicherung</a>
   <a href="#restoring-it" lang="de">Wiederherstellung</a>
+  <a href="#moving-to-postgresql-19" lang="de">Umstieg auf PostgreSQL 19</a>
   <a href="#when-it-does-not-work" lang="de">Fehler eingrenzen</a>
   <a href="#using-a-provider-that-is-not-authentik" lang="de">Einen anderen Provider verwenden</a>
 </nav>
@@ -784,6 +785,40 @@ docker compose $stack up -d
 wieder her und führe danach gegebenenfalls ein Upgrade durch.
 Der Scan-Webdienst hält keine eigenen Provider-Konten; seine Konfiguration
 muss erhalten bleiben, die Signaturschlüssel lädt er erneut.</p>
+<h2 id="moving-to-postgresql-19">Umstieg auf PostgreSQL 19</h2>
+<p>Bisher lief der Stack mit PostgreSQL 18. Das neue Image liest diese Daten nicht
+und startet daneben nicht. Eine vorhandene Datenbank muss deshalb einmal per
+Dump umziehen. Solange ist keine Anmeldung möglich. Eine neue Installation
+braucht das nicht.</p>
+<pre><code class="language-bash">cd docker
+stack=&quot;-f docker-compose.authentik.yml&quot;
+
+# Still on the old version: stop Authentik, then dump the database.
+docker compose $stack stop authentik_server authentik_worker
+docker compose $stack exec -T authentik_postgresql \
+  pg_dump -U authentik -d authentik --clean --create \
+  &gt; authentik-db-18.sql
+docker compose $stack stop authentik_postgresql
+
+# Move the old data out of the way. It stays in the volume.
+docker compose $stack run --rm --no-deps --entrypoint sh \
+  authentik_postgresql -c \
+  'mkdir /var/lib/postgresql/old &amp;&amp; mv /var/lib/postgresql/18 /var/lib/postgresql/old/18'
+
+# Now take the new compose file, or change the tag to postgres:19.0-alpine.
+docker compose $stack up -d authentik_postgresql
+docker compose $stack exec -T authentik_postgresql \
+  sh -c 'until pg_isready -q -h 127.0.0.1 -U authentik; do sleep 1; done'
+docker compose $stack exec -T authentik_postgresql \
+  psql -v ON_ERROR_STOP=1 -U authentik -d postgres &lt; authentik-db-18.sql
+docker compose $stack up -d
+</code></pre>
+<p>Für den Rückweg den Stack stoppen, den alten Tag eintragen und <code>old/18</code> wieder
+nach <code>18</code> verschieben. Läuft alles, kann <code>/var/lib/postgresql/old</code> weg.</p>
+<p>Authentik 2026.11 nennt PostgreSQL 14 bis 18 als unterstützt. Die eigenen Tests
+von Authentik laufen mit 19 durch, und dieser Stack wurde damit erprobt;
+offiziell genannt wird 19 aber noch nicht. Wer im genannten Bereich bleiben
+will, behält <code>postgres:18.7-alpine</code>, gepflegt bis November 2030.</p>
 <h2 id="when-it-does-not-work">Fehler eingrenzen</h2>
 <table>
 <thead>

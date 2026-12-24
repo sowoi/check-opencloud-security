@@ -38,6 +38,7 @@ por destino, las comprobaciones contra SSRF ni la cola.
   * [Detrás de un proxy inverso](#behind-a-reverse-proxy)
   * [Copia de seguridad](#backing-it-up)
   * [Restauración](#restoring-it)
+  * [Pasar a PostgreSQL 19](#moving-to-postgresql-19)
   * [Cuando no funciona](#when-it-does-not-work)
   * [Usar un proveedor que no sea Authentik](#using-a-provider-that-is-not-authentik)
 <!-- TOC -->
@@ -130,7 +131,7 @@ Notas sobre la pila, y en qué se diferencia de la oficial:
   y su cola de tareas en PostgreSQL. El Redis propio del escáner es una caché
   sin persistencia y con política de desalojo, y sería lo último a lo que
   apuntarlo aunque lo necesitara.
-- **PostgreSQL es `postgres:18.7-alpine`**, fijado y no flotante, e
+- **PostgreSQL es `postgres:19.0-alpine`**, fijado y no flotante, e
   independiente de cualquier otra cosa que ejecute. Authentik en sí **no tiene
   imagen Alpine**: `ghcr.io/goauthentik/server` solo se publica basado en
   Debian, y no hay ninguna variante a la que cambiar.
@@ -905,6 +906,46 @@ el volcado y actualice después.
 En el lado del escáner no hay nada que restaurar. No guarda ningún estado sobre
 el proveedor más allá de los ajustes del archivo compose, y las claves de firma
 se vuelven a descargar en la primera solicitud.
+
+## Pasar a PostgreSQL 19 {#moving-to-postgresql-19}
+
+Hasta ahora la pila usaba PostgreSQL 18. La imagen nueva no lee esos datos y se
+niega a arrancar junto a ellos, así que una base de datos existente tiene que
+trasladarse una vez, con un volcado y una restauración. Mientras tanto no se
+puede iniciar sesión. Una instalación nueva no necesita nada de esto.
+
+```bash
+cd docker
+stack="-f docker-compose.authentik.yml"
+
+# Still on the old version: stop Authentik, then dump the database.
+docker compose $stack stop authentik_server authentik_worker
+docker compose $stack exec -T authentik_postgresql \
+  pg_dump -U authentik -d authentik --clean --create \
+  > authentik-db-18.sql
+docker compose $stack stop authentik_postgresql
+
+# Move the old data out of the way. It stays in the volume.
+docker compose $stack run --rm --no-deps --entrypoint sh \
+  authentik_postgresql -c \
+  'mkdir /var/lib/postgresql/old && mv /var/lib/postgresql/18 /var/lib/postgresql/old/18'
+
+# Now take the new compose file, or change the tag to postgres:19.0-alpine.
+docker compose $stack up -d authentik_postgresql
+docker compose $stack exec -T authentik_postgresql \
+  sh -c 'until pg_isready -q -h 127.0.0.1 -U authentik; do sleep 1; done'
+docker compose $stack exec -T authentik_postgresql \
+  psql -v ON_ERROR_STOP=1 -U authentik -d postgres < authentik-db-18.sql
+docker compose $stack up -d
+```
+
+Para volver atrás, detenga la pila, restablezca la etiqueta anterior y mueva
+`old/18` de nuevo a `18`. Cuando todo funcione, borre `/var/lib/postgresql/old`.
+
+Authentik 2026.11 indica PostgreSQL 14 a 18 como versiones compatibles. Sus
+propias pruebas pasan con la 19 y esta pila se ha probado con ella, pero el
+rango oficial todavía no la incluye. Para no salir de él, conserve
+`postgres:18.7-alpine`, con soporte hasta noviembre de 2030.
 
 ## Cuando no funciona {#when-it-does-not-work}
 
