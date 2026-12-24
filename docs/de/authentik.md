@@ -634,6 +634,46 @@ wieder her und führe danach gegebenenfalls ein Upgrade durch.
 Der Scan-Webdienst hält keine eigenen Provider-Konten; seine Konfiguration
 muss erhalten bleiben, die Signaturschlüssel lädt er erneut.
 
+## Umstieg auf PostgreSQL 19 {#moving-to-postgresql-19}
+
+Bisher lief der Stack mit PostgreSQL 18. Das neue Image liest diese Daten nicht
+und startet daneben nicht. Eine vorhandene Datenbank muss deshalb einmal per
+Dump umziehen. Solange ist keine Anmeldung möglich. Eine neue Installation
+braucht das nicht.
+
+```bash
+cd docker
+stack="-f docker-compose.authentik.yml"
+
+# Still on the old version: stop Authentik, then dump the database.
+docker compose $stack stop authentik_server authentik_worker
+docker compose $stack exec -T authentik_postgresql \
+  pg_dump -U authentik -d authentik --clean --create \
+  > authentik-db-18.sql
+docker compose $stack stop authentik_postgresql
+
+# Move the old data out of the way. It stays in the volume.
+docker compose $stack run --rm --no-deps --entrypoint sh \
+  authentik_postgresql -c \
+  'mkdir /var/lib/postgresql/old && mv /var/lib/postgresql/18 /var/lib/postgresql/old/18'
+
+# Now take the new compose file, or change the tag to postgres:19.0-alpine.
+docker compose $stack up -d authentik_postgresql
+docker compose $stack exec -T authentik_postgresql \
+  sh -c 'until pg_isready -q -h 127.0.0.1 -U authentik; do sleep 1; done'
+docker compose $stack exec -T authentik_postgresql \
+  psql -v ON_ERROR_STOP=1 -U authentik -d postgres < authentik-db-18.sql
+docker compose $stack up -d
+```
+
+Für den Rückweg den Stack stoppen, den alten Tag eintragen und `old/18` wieder
+nach `18` verschieben. Läuft alles, kann `/var/lib/postgresql/old` weg.
+
+Authentik 2026.11 nennt PostgreSQL 14 bis 18 als unterstützt. Die eigenen Tests
+von Authentik laufen mit 19 durch, und dieser Stack wurde damit erprobt;
+offiziell genannt wird 19 aber noch nicht. Wer im genannten Bereich bleiben
+will, behält `postgres:18.7-alpine`, gepflegt bis November 2030.
+
 ## Fehler eingrenzen {#when-it-does-not-work}
 
 | Symptom | Was du prüfen solltest |

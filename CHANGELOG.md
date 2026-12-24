@@ -14,6 +14,13 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
 
 ### Changed
 
+- **The signed-in stack runs PostgreSQL 19** (`postgres:19.0-alpine` instead of
+  `postgres:18.7-alpine`), in the setup wizard and in
+  `docker/docker-compose.authentik.yml`. **An existing database has to be moved
+  by hand**: the new image refuses to start next to the data of version 18.
+  The steps, and the way back, are in `docs/authentik.md` under
+  "Moving to PostgreSQL 19". Authentik does not list 19 as supported yet;
+  its tests pass on it.
 - **Valkey is `valkey/valkey:9.2-alpine`** instead of `valkey/valkey:9.1-alpine`, everywhere the
   image is named. Valkey 9.1 has an announced end of support (2031-05-19).
 - **The CI tools are current again** (#215). Four pins were behind their

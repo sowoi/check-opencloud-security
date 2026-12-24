@@ -3850,7 +3850,7 @@ def _authentik_services(setup: Setup) -> str:
   # needs no Redis of its own. The scanner's Redis above is a cache with no
   # persistence and an eviction policy, and is not a substitute for a database.
   authentik_postgresql:
-    image: docker.io/library/postgres:18.7-alpine
+    image: docker.io/library/postgres:19.0-alpine
     container_name: {setup.project_name}-authentik-db
     restart: unless-stopped
     environment:
