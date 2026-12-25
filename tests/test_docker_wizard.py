@@ -882,11 +882,9 @@ def test_asking_for_automatic_updates_adds_watchtower_scoped_to_this_stack(
     assert mount.endswith(":/var/run/docker.sock")
     assert mount.startswith("/")
 
-    # Every other service of the stack opts in, watchtower itself included or
-    # not - and nothing outside the stack carries the label it looks for.
+    # Every service of the stack opts in, Watchtower itself included: without
+    # the label it would update everything here except its own image.
     for name, service in document["services"].items():
-        if name == "watchtower":
-            continue
         assert service["labels"]["com.centurylinklabs.watchtower.enable"] == "true", name
 
     # The identity provider's containers are part of the stack, so they are
@@ -894,8 +892,6 @@ def test_asking_for_automatic_updates_adds_watchtower_scoped_to_this_stack(
     signed = tmp_path / "signed"
     assert _run(signed, "--auto-updates", "--with-authentik") == 0
     for name, service in _compose(signed)["services"].items():
-        if name == "watchtower":
-            continue
         assert service["labels"]["com.centurylinklabs.watchtower.enable"] == "true", name
 
 

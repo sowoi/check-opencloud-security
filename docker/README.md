@@ -304,8 +304,8 @@ into `.env` alone.
 **Automatic updates are an answer, not a default.** Asked whether the pulled
 images should update themselves - or given `--auto-updates` - the wizard adds
 Watchtower to the generated stack: once a day it checks the registry, pulls a
-moved image and restarts its container. Only this stack's containers carry the
-label Watchtower watches for, so other projects on the same host are left
+moved image and restarts its container. Only this stack's containers, Watchtower
+itself included, carry the label it watches for, so other projects on the same host are left
 alone, and a locally built image is skipped rather than replaced - rebuild
 those with `docker compose up -d --build`. The Docker socket it mounts is
 detected for the user running the wizard: a rootless Docker serves it under

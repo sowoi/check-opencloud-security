@@ -5634,7 +5634,8 @@ def _watchtower_service(setup: Setup) -> str:
   # new one and restarts the container. Only containers carrying the enable
   # label are touched - without WATCHTOWER_LABEL_ENABLE it would update every
   # container on the host - and a locally built image is skipped rather than
-  # replaced, because Watchtower cannot build anything.
+  # replaced, because Watchtower cannot build anything. It carries the label
+  # itself, or it would keep every image current except its own.
   #
   # The Docker socket is the whole of its authority, and handing a container
   # the daemon socket is handing it the host. It is mounted read-write because
@@ -5645,7 +5646,7 @@ def _watchtower_service(setup: Setup) -> str:
     image: {WATCHTOWER_IMAGE}
     container_name: {setup.project_name}-watchtower
     restart: unless-stopped
-    volumes:
+{_update_label(setup)}    volumes:
       - {setup.watchtower_socket}:/var/run/docker.sock
     environment:
       # Six-field cron: 4am every day. A failed check tries again tomorrow.
