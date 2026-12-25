@@ -40,6 +40,16 @@ entry to `RELEASE.md` and uses it as the body of the GitHub release.
   refuses to run here; on macOS and Windows, uv 0.14 trusts the system
   certificate store instead of its own bundle.
 
+### Fixed
+
+- **The Watchtower the setup wizard adds now updates itself.** With
+  `--auto-updates` every container of the stack got the label Watchtower looks
+  for, except Watchtower, so its own image stayed on the version it was first
+  started with. **Upgrade note:** a stack generated earlier needs
+  `com.centurylinklabs.watchtower.enable: "true"` under `labels:` of its
+  `watchtower` service, then `docker compose pull watchtower` and
+  `docker compose up -d watchtower`.
+
 ## [1.33.6] - 2026-12-23
 
 ### Changed
