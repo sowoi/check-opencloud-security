@@ -8,8 +8,8 @@ class CheckOpencloudSecurity < Formula
 
   desc "Check the security level of your OpenCloud instance with a built-in scanner"
   homepage "https://github.com/sowoi/check-opencloud-security"
-  url "https://files.pythonhosted.org/packages/fe/68/b766d89e4e82b19cfdbfcb0288dcaf5f0046daa35e6e97b8ed941fee8804/check_opencloud_security-1.33.5.tar.gz"
-  sha256 "3e9353ce1daf1ea4a1c12b928d3049fff6af8fbfa2f282a6de8e3dadfacee8bf"
+  url "https://files.pythonhosted.org/packages/77/2c/8a6f5d57b8c781bd57fc2589f61292c2fe49069cf1ec7c492ba7b0ec6f55/check_opencloud_security-1.33.6.tar.gz"
+  sha256 "fd15ee50e5bb839802767d60ad7002974d7df9bb0f84549dd7fc73a25fc3a7c5"
   license "GPL-3.0-or-later"
 
   depends_on "python@3.13"
@@ -52,7 +52,7 @@ class CheckOpencloudSecurity < Formula
     # Two assertions, because either alone passes for the wrong reason: the
     # first proves the entry point runs at all, the second that the version it
     # reports is the one this formula built rather than another copy on PATH.
-    assert_match "1.33.5", shell_output("#{bin}/check-opencloud-security --version")
+    assert_match "1.33.6", shell_output("#{bin}/check-opencloud-security --version")
 
     # A check that cannot reach its instance must still be a check: it exits 3
     # (UNKNOWN), the Nagios code for "measured nothing", rather than crashing
